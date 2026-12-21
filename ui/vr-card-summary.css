@@ -1,0 +1,82 @@
+/* VR Borneo card and card summary. Source: Figma "[2026] VR Borneo", node 8023:14659.
+   .vrb-card: white container. .vrb-card__group: grey area for count items.
+   .vrb-item: icon, label and optional count. --detail: item for the session detail. */
+@import url("vr-tokens.css");
+
+.vrb-card {
+  --vrb-btn-radius: 8px;
+  display: grid;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 11px;
+  border: 1px solid var(--vrb-neutral-20);
+  border-radius: 8px;
+  background: var(--vrb-neutral-0);
+  color: var(--vrb-neutral-100);
+  font: 400 16px/normal var(--vrb-font-ui);
+}
+.vrb-card__title { margin: 0; font-size: 16px; font-weight: 600; }
+.vrb-card__actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* Session list: status counts and material counts */
+.vrb-card--counts { grid-template-columns: minmax(0, 600fr) minmax(0, 917fr); gap: 16px; }
+.vrb-card__group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--vrb-neutral-5);
+}
+.vrb-card__group--columns { grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: 12px; }
+
+/* Session detail: 4 items in a row */
+.vrb-card__details { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; }
+
+.vrb-item {
+  --_icon-bg: var(--vrb-primary-5);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  height: 42px;
+  padding: 3px 7px 3px 3px;
+  border: 1px solid var(--vrb-neutral-20);
+  border-radius: 8px;
+  background: var(--vrb-neutral-0);
+}
+.vrb-item--wide { grid-column: 1 / -1; }
+.vrb-item__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: var(--_icon-bg);
+}
+.vrb-item__label { flex: 1; overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+/* A link, or a button that filters the table */
+.vrb-item__count {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--vrb-primary-40);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.vrb-item__count:focus-visible { outline: 2px solid var(--vrb-primary-40); outline-offset: 2px; }
+
+.vrb-item--pending { --_icon-bg: #F1B24A26; }
+.vrb-item--expired { --_icon-bg: var(--vrb-neutral-5); }
+.vrb-item--passed { --_icon-bg: #32D74B1A; }
+.vrb-item--failed { --_icon-bg: #FE818526; }
+.vrb-item--detail { --_icon-bg: var(--vrb-neutral-0); border-color: transparent; background: var(--vrb-neutral-5); }
+
+/* On a laptop, use less columns. If not, the status labels and the dates are cut. */
+@media (max-width: 1500px) {
+  .vrb-card--counts { grid-template-columns: minmax(0, 1fr); }
+  .vrb-card__details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

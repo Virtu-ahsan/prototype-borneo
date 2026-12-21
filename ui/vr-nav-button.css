@@ -1,0 +1,91 @@
+/* VR Borneo nav button. Source: Figma "[2026] VR Borneo", node 7507:318.
+   States: inactive (default), hover, active (aria-current="page"). */
+@import url("vr-tokens.css");
+
+:root {
+  --vrb-nav-width: 260px;
+  --vrb-nav-height: 34px;
+  --vrb-nav-radius: 6px;
+  --vrb-nav-gap: 16px;
+  --vrb-nav-icon: 16px;
+  --vrb-nav-bg-hover: var(--vrb-primary-5);
+  --vrb-nav-text: var(--vrb-neutral-100);
+  --vrb-nav-text-active: var(--vrb-primary-50);
+  --vrb-nav-icon-color: var(--vrb-primary-50);
+  --vrb-nav-indicator: var(--vrb-primary-30);
+  --vrb-nav-indicator-width: 4px;
+  --vrb-nav-font: var(--vrb-font-ui);
+}
+
+.vrb-nav {
+  display: flex;
+  align-items: stretch;
+  gap: var(--vrb-nav-gap);
+  width: var(--vrb-nav-width);
+  height: var(--vrb-nav-height);
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--vrb-nav-text);
+  font: 400 16px/normal var(--vrb-nav-font);
+  letter-spacing: 0.15px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.vrb-nav__item {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px;
+  border-radius: var(--vrb-nav-radius);
+  transition: background-color 80ms ease;
+}
+
+.vrb-nav__icon {
+  flex: none;
+  width: var(--vrb-nav-icon);
+  height: var(--vrb-nav-icon);
+  fill: var(--vrb-nav-icon-color);
+}
+
+.vrb-nav__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vrb-nav__indicator {
+  flex: none;
+  width: var(--vrb-nav-indicator-width);
+  background: transparent;
+  border-radius: 4px 0 0 4px;
+}
+
+.vrb-nav:focus-visible {
+  outline: 2px solid var(--vrb-nav-indicator);
+  outline-offset: 2px;
+}
+
+.vrb-nav:hover .vrb-nav__item,
+.vrb-nav[aria-current="page"] .vrb-nav__item {
+  background: var(--vrb-nav-bg-hover);
+}
+
+.vrb-nav[aria-current="page"] {
+  color: var(--vrb-nav-text-active);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.vrb-nav[aria-current="page"] .vrb-nav__indicator {
+  background: var(--vrb-nav-indicator);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vrb-nav__item { transition: none; }
+}

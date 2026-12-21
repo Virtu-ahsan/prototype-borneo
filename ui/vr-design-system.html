@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>VR Borneo - Design System</title>
+<link rel="stylesheet" href="vr-button.css">
+<link rel="stylesheet" href="vr-nav-button.css">
+<link rel="stylesheet" href="vr-navbar.css">
+<link rel="stylesheet" href="vr-select.css">
+<link rel="stylesheet" href="vr-alert.css">
+<link rel="stylesheet" href="vr-header.css">
+<link rel="stylesheet" href="vr-breadcrumb.css">
+<link rel="stylesheet" href="vr-badge.css">
+<link rel="stylesheet" href="vr-card-summary.css">
+<link rel="stylesheet" href="vr-tab.css">
+<link rel="stylesheet" href="vr-table.css">
+<style>
+  :root { --ds-bg: #F4F5F7; --ds-text: #1E1F22; --ds-muted: #4B5563; --ds-line: #E5E7EB; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ds-bg); color: var(--ds-text); font: 400 16px/1.5 "Inter", system-ui, sans-serif; }
+  header { padding: 32px 48px; background: #174F46; color: #fff; }
+  header h1 { margin: 0 0 4px; font-size: 32px; font-weight: 800; }
+  header p { margin: 0; opacity: .85; }
+  .layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; max-width: 1840px; margin: 0 auto; padding: 32px 48px; }
+  .toc { position: sticky; top: 24px; align-self: start; display: flex; flex-direction: column; gap: 4px; }
+  .toc a { padding: 6px 10px; border-radius: 6px; color: var(--ds-muted); text-decoration: none; font-size: 14px; }
+  .toc a:hover { background: #DFF6F2; color: #174F46; }
+  section { margin-bottom: 56px; }
+  h2 { margin: 0 0 4px; font-size: 24px; font-weight: 700; color: #174F46; }
+  h3 { margin: 28px 0 8px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ds-muted); }
+  .lead { margin: 0 0 16px; color: var(--ds-muted); font-size: 14px; }
+  .panel { padding: 24px; border: 1px solid var(--ds-line); border-radius: 12px; background: #fff; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .swatch { overflow: hidden; border: 1px solid var(--ds-line); border-radius: 8px; background: #fff; font-size: 12px; }
+  .swatch i { display: block; height: 56px; }
+  .swatch b, .swatch span { display: block; padding: 0 10px; }
+  .swatch b { padding-top: 8px; }
+  .swatch span { padding-bottom: 8px; color: var(--ds-muted); font-family: ui-monospace, monospace; }
+  .btn-grid { display: grid; grid-template-columns: 90px repeat(3, 200px) 34px; gap: 12px 16px; align-items: center; }
+  .btn-grid .lbl { font-size: 12px; color: var(--ds-muted); }
+  .states { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+  .states figure { margin: 0; }
+  .states figcaption { margin-top: 8px; font-size: 12px; color: var(--ds-muted); }
+  .navbars { display: flex; flex-wrap: wrap; gap: 48px; padding-bottom: 16px; }
+  .navbars .vrb-navbar { --vrb-navbar-height: 420px; }
+  .demo { display: grid; gap: 16px; padding: 24px; border-radius: 12px; background: #E5E5E5; }
+  .navbars figcaption { margin-top: 8px; font-size: 12px; color: var(--ds-muted); }
+  .navbars figure { margin: 0; }
+  .alerts { display: grid; grid-template-columns: repeat(auto-fit, 320px); gap: 12px 24px; align-items: start; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 8px 12px; border-bottom: 1px solid var(--ds-line); text-align: left; }
+  code { font-family: ui-monospace, monospace; font-size: 13px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-box" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-report" viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 17.27 6.18 3.73-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></symbol>
+</svg>
+
+<header>
+  <h1>VR Borneo Design System</h1>
+  <p>Components built from the Figma file "[2026] VR Borneo". Interactive: hover, press and focus the components.</p>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Sections">
+    <a href="#foundations">Foundations</a>
+    <a href="#button">Button</a>
+    <a href="#nav-button">Nav button</a>
+    <a href="#navbar">Navbar</a>
+    <a href="#selection">Selection</a>
+    <a href="#alert">Alert</a>
+    <a href="#header">Header</a>
+    <a href="#breadcrumb">Breadcrumb</a>
+    <a href="#card-summary">Card summary</a>
+    <a href="#badge">Status badge</a>
+    <a href="#tab">Tab</a>
+    <a href="#action-buttons">Action buttons</a>
+    <a href="#table">Table</a>
+  </nav>
+
+  <main>
+    <section id="foundations">
+      <h2>Foundations</h2>
+      <p class="lead">Figma variables. Font: Inter (600 for buttons, 400/700 for navigation, 400 for selection and alert).</p>
+      <div class="swatches" id="swatches"></div>
+      <h3>Shape and size</h3>
+      <div class="panel">
+        <table>
+          <tr><th>Token</th><th>Value</th></tr>
+          <tr><td>Button height</td><td><code>34px</code>, icon <code>16px</code></td></tr>
+          <tr><td>Nav button height</td><td><code>34px</code>, icon <code>16px</code></td></tr>
+          <tr><td>Button radius</td><td><code>12px</code> (icon only: <code>8px</code>)</td></tr>
+          <tr><td>Nav item radius</td><td><code>6px</code></td></tr>
+          <tr><td>Selection field</td><td><code>220px</code> x <code>34px</code>, radius <code>6px</code></td></tr>
+          <tr><td>Alert</td><td>Width <code>320px</code>, radius <code>6px</code>, icon <code>20px</code> (large: <code>24px</code>)</td></tr>
+          <tr><td>Navbar width</td><td><code>323px</code>, shadow <code>8px 8px 4px rgba(0,0,0,.25)</code></td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="button">
+      <h2>Button</h2>
+      <p class="lead">Source node 5502:3734. Classes: <code>.vrb-btn</code>, <code>--primary|secondary|tertiary</code>, <code>--icon-right</code>, <code>--icon-only</code>.</p>
+      <div class="panel" style="background:#E1DDE6"><div class="btn-grid" id="btn-grid"></div></div>
+    </section>
+
+    <section id="nav-button">
+      <h2>Nav button</h2>
+      <p class="lead">Source node 7507:318. Active state uses <code>aria-current="page"</code>.</p>
+      <div class="panel">
+        <div class="states">
+          <figure><a class="vrb-nav" href="#nav-button"><span class="vrb-nav__item"><svg class="vrb-nav__icon" aria-hidden="true"><use href="#i-report"/></svg><span class="vrb-nav__label">Report</span></span><span class="vrb-nav__indicator"></span></a><figcaption>Inactive</figcaption></figure>
+          <figure><a class="vrb-nav" href="#nav-button"><span class="vrb-nav__item" style="background:var(--vrb-nav-bg-hover)"><svg class="vrb-nav__icon" aria-hidden="true"><use href="#i-star"/></svg><span class="vrb-nav__label">Placeholder</span></span><span class="vrb-nav__indicator"></span></a><figcaption>Hover (forced)</figcaption></figure>
+          <figure><a class="vrb-nav" href="#nav-button" aria-current="page"><span class="vrb-nav__item"><svg class="vrb-nav__icon" aria-hidden="true"><use href="#i-star"/></svg><span class="vrb-nav__label">Placeholder</span></span><span class="vrb-nav__indicator"></span></a><figcaption>Active</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="navbar">
+      <h2>Navbar</h2>
+      <p class="lead">Source node 7507:343. Logo, collapse handle, four items and a log out button. Click items to change the active state, click the handle to collapse.</p>
+      <div class="panel">
+        <div class="navbars" id="navbars"></div>
+      </div>
+    </section>
+
+    <section id="selection">
+      <h2>Selection</h2>
+      <p class="lead">Source node 8014:6343. Classes: <code>.vrb-select</code>, <code>--medium|large</code>. Use an <code>input</code> for text and a <code>select</code> for the dropdown.</p>
+      <div class="panel">
+        <div class="states">
+          <figure><label class="vrb-select"><span class="vrb-select__label">Nama GL</span><input class="vrb-select__control" type="text" placeholder="Masukkan nama"></label><figcaption>Text field, small</figcaption></figure>
+          <figure><label class="vrb-select vrb-select--medium"><span class="vrb-select__label">Nama GL</span><input class="vrb-select__control" type="text" placeholder="Masukkan nama"></label><figcaption>Text field, medium</figcaption></figure>
+          <figure><label class="vrb-select vrb-select--large"><span class="vrb-select__label">Skenario</span><select class="vrb-select__control">
+            <option value="">Pilih skenario</option>
+            <option>P5M</option>
+            <option>Change Shift</option>
+            <option>Front (FCI)</option>
+            <option>Jalan (RCI)</option>
+            <option>Disposal (DCI)</option>
+            <option>Drilling &amp; Blasting</option>
+          </select></label><figcaption>Dropdown, large</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="alert">
+      <h2>Alert</h2>
+      <p class="lead">Source node 8029:20304. Classes: <code>.vrb-alert</code>, <code>--danger|warning|success|info</code>, <code>--large</code>. The state class sets the icon.</p>
+      <div class="panel"><div class="alerts" id="alerts"></div></div>
+    </section>
+
+    <section id="header">
+      <h2>Header</h2>
+      <p class="lead">Source node 8014:6153. Classes: <code>.vrb-header</code>, <code>.vrb-header__title</code>.</p>
+      <div class="demo" id="headers"></div>
+    </section>
+
+    <section id="breadcrumb">
+      <h2>Breadcrumb</h2>
+      <p class="lead">Source node 8020:10760. Links are tertiary buttons. The current page uses <code>aria-current="page"</code>.</p>
+      <div class="demo">
+        <ol class="vrb-breadcrumb"><li><a class="vrb-btn vrb-btn--tertiary" href="#breadcrumb">Root directory</a></li></ol>
+        <ol class="vrb-breadcrumb"><li><a class="vrb-btn vrb-btn--tertiary" href="#breadcrumb">Root directory</a></li><li><a class="vrb-btn vrb-btn--tertiary" href="#breadcrumb">Detailed</a></li></ol>
+        <ol class="vrb-breadcrumb"><li><a class="vrb-btn vrb-btn--tertiary" href="#breadcrumb">Root directory</a></li><li><span aria-current="page">8-September-2025-23:59-Andi-Wibowo</span></li></ol>
+      </div>
+    </section>
+
+    <section id="card-summary">
+      <h2>Card summary</h2>
+      <p class="lead">Source node 8023:14659. <code>.vrb-card--counts</code> for the session list. <code>.vrb-card__details</code> for the session detail. Items: <code>.vrb-item</code>, <code>--pending|expired|passed|failed|detail|wide</code>.</p>
+      <div class="demo">
+        <div class="vrb-card vrb-card--counts">
+          <div class="vrb-card__group" id="status-counts"></div>
+          <div class="vrb-card__group vrb-card__group--columns" id="module-counts"></div>
+        </div>
+        <div class="vrb-card">
+          <div class="vrb-card__actions">
+            <button class="vrb-btn vrb-btn--secondary vrb-btn--icon-only" aria-label="Edit sesi"><img class="vrb-btn__icon" src="assets/icons/edit.svg" alt=""></button>
+            <button class="vrb-btn vrb-btn--primary"><img class="vrb-btn__icon" src="assets/icons/play.svg" alt="">Jalankan sesi sekarang</button>
+          </div>
+          <div class="vrb-card__details" id="details"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="badge">
+      <h2>Status badge</h2>
+      <p class="lead">Figma has only Pending (in node 8023:14660). Lulus, Gagal, Expired and Abandoned are a proposal. Classes: <code>.vrb-badge</code>, <code>--pending|lulus|gagal|expired|abandoned</code>.</p>
+      <div class="panel states" style="gap:16px">
+        <span class="vrb-badge vrb-badge--pending">Pending</span>
+        <span class="vrb-badge vrb-badge--lulus">Lulus</span>
+        <span class="vrb-badge vrb-badge--gagal">Gagal</span>
+        <span class="vrb-badge vrb-badge--expired">Expired</span>
+        <span class="vrb-badge vrb-badge--abandoned">Abandoned</span>
+      </div>
+    </section>
+
+    <section id="tab">
+      <h2>Tab</h2>
+      <p class="lead">Source node 8014:6314. Tabs are tertiary buttons in <code>.vrb-tabs</code>. The selected tab uses <code>aria-selected="true"</code>. Use the arrow keys to change the tab.</p>
+      <div class="demo" style="justify-items:start">
+        <div class="vrb-tabs" role="tablist" aria-label="Contoh tab" id="tabs">
+          <button class="vrb-btn vrb-btn--tertiary" role="tab" aria-selected="true">Semua</button>
+          <button class="vrb-btn vrb-btn--tertiary" role="tab" aria-selected="false" tabindex="-1">Karyawan</button>
+          <button class="vrb-btn vrb-btn--tertiary" role="tab" aria-selected="false" tabindex="-1">Guest</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="action-buttons">
+      <h2>Action buttons</h2>
+      <p class="lead">Source node 8020:9298. Icon-only secondary buttons, and <code>.vrb-btn--danger</code> for delete, in <code>.vrb-table__actions</code>.</p>
+      <div class="demo" id="action-demo" style="--vrb-btn-radius:8px"></div>
+    </section>
+
+    <section id="table">
+      <h2>Table</h2>
+      <p class="lead">Source node 8023:14568. Toolbar, sticky header, rows and footer. Sort, filter and page changes belong to the screen that uses the table.</p>
+      <div class="vrb-table">
+        <div class="vrb-table__toolbar" id="toolbar">
+          <label class="vrb-select"><span class="vrb-select__label">Cari</span><input class="vrb-select__control" type="search" placeholder="Nama atau nomor"></label>
+          <button class="vrb-btn vrb-btn--secondary vrb-btn--icon-only" aria-label="Filter"><img class="vrb-btn__icon" src="assets/icons/filter.svg" alt=""></button>
+          <button class="vrb-btn vrb-btn--secondary"><img class="vrb-btn__icon" src="assets/icons/add.svg" alt="">Tambah sesi guest</button>
+          <button class="vrb-btn vrb-btn--primary" style="min-width:194px"><img class="vrb-btn__icon" src="assets/icons/add.svg" alt="">Tambah sesi</button>
+        </div>
+        <div class="vrb-table__scroll" tabindex="0" role="region" aria-label="Daftar sesi">
+          <table><thead><tr id="table-head"></tr></thead><tbody id="table-body"></tbody></table>
+        </div>
+        <div class="vrb-table__footer">
+          <button class="vrb-btn vrb-btn--secondary vrb-btn--icon-right"><img class="vrb-btn__icon" src="assets/icons/expand-less-dark.svg" alt="">100 Rows per page</button>
+          <span class="vrb-table__count">1-13 of 13</span>
+          <nav class="vrb-table__pages" aria-label="Halaman">
+            <button class="vrb-btn vrb-btn--secondary vrb-btn--icon-only" aria-label="Halaman sebelumnya" disabled><img class="vrb-btn__icon" src="assets/icons/page-previous.svg" alt=""></button>
+            <button class="vrb-btn vrb-btn--primary vrb-btn--icon-only" aria-current="page">1</button>
+            <button class="vrb-btn vrb-btn--secondary vrb-btn--icon-only" aria-label="Halaman berikutnya" disabled><img class="vrb-btn__icon" src="assets/icons/page-next.svg" alt=""></button>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const swatches = [
+    ["Primary/5", "#DFF6F2"], ["Primary/20", "#298E7D"], ["Primary/30", "#206F62"],
+    ["Primary/40", "#15803D"], ["Primary/50", "#174F46"], ["Primary/60", "#0E2F2A"],
+    ["Neutral/0", "#FFFFFF"], ["Neutral/5", "#F5F6F6"], ["Neutral/20", "#CDD0D4"], ["Neutral/30", "#AAAEB6"],
+    ["Neutral/40", "#808790"], ["Neutral/60", "#565A64"], ["Neutral/100", "#1E1F22"],
+    ["System/Danger", "#E23636"], ["System/Warning", "#EE9222"], ["System/Success", "#007C13"], ["System/Info", "#0000FF"]
+  ];
+  document.getElementById("swatches").innerHTML = swatches.map(([n, h]) =>
+    `<div class="swatch"><i style="background:${h}"></i><b>${n}</b><span>${h}</span></div>`).join("");
+
+  const icon = '<svg class="vrb-btn__icon" aria-hidden="true"><use href="#i-box"/></svg>';
+  const grid = document.getElementById("btn-grid");
+  for (const type of ["primary", "secondary", "tertiary"]) {
+    for (const d of [false, true]) {
+      const a = d ? "disabled" : "";
+      grid.insertAdjacentHTML("beforeend", `
+        <span class="lbl">${type}${d ? " (disabled)" : ""}</span>
+        <button class="vrb-btn vrb-btn--${type}" ${a}>Button</button>
+        <button class="vrb-btn vrb-btn--${type}" ${a}>${icon}Button</button>
+        <button class="vrb-btn vrb-btn--${type} vrb-btn--icon-right" ${a}>${icon}Button</button>
+        <button class="vrb-btn vrb-btn--${type} vrb-btn--icon-only" aria-label="Action" ${a}>${icon}</button>`);
+    }
+  }
+
+  const alerts = [
+    ["danger", "alert", "Sesi gagal disimpan"], ["warning", "alert", "Headset belum terhubung"],
+    ["success", "status", "Sesi berhasil disimpan"], ["info", "status", "Sesi dimulai pukul 08.00"]
+  ];
+  document.getElementById("alerts").innerHTML = alerts.map(([state, role, text]) =>
+    ["", " vrb-alert--large"].map((size) =>
+      `<div class="vrb-alert vrb-alert--${state}${size}" role="${role}">${text}</div>`).join("")).join("");
+
+  const img = (name, cls = "") => `<img class="${cls}" src="assets/icons/${name}.svg" alt="">`;
+  const items = [["Dashboard", "nav-dashboard"], ["Daftar karyawan", "nav-employees"], ["Sesi virtual", "nav-session"], ["User setting", "nav-user-setting", true]];
+  function navbar(activeIndex, caption, collapsed) {
+    const li = items.map(([label, icon, chevron], i) => `
+      <li><a class="vrb-nav" href="#navbar" ${i === activeIndex ? 'aria-current="page"' : ""}>
+        <span class="vrb-nav__item">${img(icon, "vrb-nav__icon")}<span class="vrb-nav__label">${label}</span>${chevron ? '<svg class="vrb-nav__chevron" aria-hidden="true"><use href="#i-expand"/></svg>' : ""}</span>
+        <span class="vrb-nav__indicator"></span></a></li>`).join("");
+    return `<figure><div class="vrb-navbar ${collapsed ? "vrb-navbar--collapsed" : ""}">
+      <div class="vrb-navbar__brand"><img class="vrb-navbar__logo" src="assets/logokpp.png" alt="KPP Mining"></div>
+      <button class="vrb-navbar__handle" aria-label="Toggle navigation">${img("chevron-left")}</button>
+      <ul class="vrb-navbar__list">${li}</ul>
+      <button class="vrb-btn vrb-btn--secondary vrb-btn--icon-right vrb-navbar__logout">${img("logout", "vrb-btn__icon")}Log out</button>
+    </div><figcaption>${caption}</figcaption></figure>`;
+  }
+
+  document.getElementById("headers").innerHTML = [["Dashboard", "dashboard"], ["Daftar karyawan", "employees"], ["Sesi virtual", "session"], ["User Admin", "user-admin"], ["Cycle setting", "cycle-setting"]]
+    .map(([title, icon]) => `<div class="vrb-header">${img(`header-${icon}`)}<p class="vrb-header__title">${title}</p></div>`).join("");
+
+  const item = (label, icon, mods, count) => `<div class="vrb-item ${mods}"><span class="vrb-item__icon">${img(icon)}</span><span class="vrb-item__label" title="${label}">${label}</span>${count ? `<a class="vrb-item__count" href="#card-summary" aria-label="${label}: ${count}">${count}</a>` : ""}</div>`;
+  document.getElementById("status-counts").innerHTML = [["Total sesi", "session-total", "vrb-item--wide"], ["Total sesi pending", "session-pending", "vrb-item--pending"], ["Total sesi expired &amp; abandoned", "session-expired", "vrb-item--expired"], ["Total sesi lulus", "session-passed", "vrb-item--passed"], ["Total sesi gagal", "session-failed", "vrb-item--failed"]]
+    .map(([label, icon, mod]) => item(label, icon, mod, 19)).join("");
+  document.getElementById("module-counts").innerHTML = ["Area P5M", "Change shift", "Jalan (RCI)", "Disposal (DCI)", "Front (FCI)", "Drilling &amp; blasting"]
+    .map((label) => item(label, "module", "", 19)).join("");
+  const pending = '<span class="vrb-badge vrb-badge--pending">Pending</span>';
+  document.getElementById("details").innerHTML = [["8 September 2025 23:59", "today"], ["Andi Wibowo", "person"], ["100000001", "pin"], ["Area P5M", "module-grey"], [pending, "flag"], ["Day shift", "day"], ["Heavy rain", "rain"], ["8 September 2025 23:59", "assignment"]]
+    .map(([label, icon]) => `<div class="vrb-item vrb-item--detail"><span class="vrb-item__icon">${img(icon)}</span><span class="vrb-item__label">${label}</span></div>`).join("");
+
+  const actions = `<span class="vrb-table__actions">${[["Lihat", "view", "secondary"], ["Edit", "edit", "secondary"], ["Hapus", "delete", "danger"], ["Jalankan", "play", "secondary"]]
+    .map(([label, icon, type]) => `<button class="vrb-btn vrb-btn--${type} vrb-btn--icon-only" aria-label="${label}" title="${label}">${img(icon, "vrb-btn__icon")}</button>`).join("")}</span>`;
+  document.getElementById("action-demo").innerHTML = actions;
+  document.querySelector("#toolbar .vrb-select").insertAdjacentHTML("afterend", [["Tanggal", "Hari ini"], ["Tipe sesi", "Semua tipe"], ["Materi", "Semua materi"], ["Instruktur", "Semua instruktur"]]
+    .map(([label, value]) => `<label class="vrb-select"><span class="vrb-select__label">${label}</span><select class="vrb-select__control"><option>${value}</option></select></label>`).join(""));
+  document.getElementById("table-head").innerHTML = [["#", 58], ["Actions", 204], ["Tanggal"], ["Nama karyawan"], ["Nomor karyawan"], ["Materi"], ["Status", 120], ["Nilai", 84], ["Catatan"]]
+    .map(([label, width], i) => `<th scope="col"${width ? ` style="width:${width}px"` : ""}>${i < 2 ? label : `<button class="vrb-table__sort">${label}${img("sort")}</button>`}</th>`).join("");
+  document.getElementById("table-body").innerHTML = Array.from({ length: 13 }, (_, i) =>
+    `<tr><td>${i + 1}.</td><td>${actions}</td><td>20 Juni 2025</td><td>Andi Wibowo</td><td>100000001</td><td>${i % 2 ? "Change shift" : "Area P5M"}</td><td>${pending}</td><td>-</td><td>Refresher Cuti Q2 2025</td></tr>`).join("");
+
+  const tabs = [...document.querySelectorAll("#tabs [role=tab]")];
+  const selectTab = (tab) => {
+    tabs.forEach((t) => { t.setAttribute("aria-selected", t === tab); t.tabIndex = t === tab ? 0 : -1; });
+    tab.focus();
+  };
+  document.getElementById("tabs").addEventListener("click", (e) => { if (tabs.includes(e.target)) selectTab(e.target); });
+  document.getElementById("tabs").addEventListener("keydown", (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) selectTab(tabs[(tabs.indexOf(e.target) + step + tabs.length) % tabs.length]);
+  });
+
+  const host = document.getElementById("navbars");
+  host.innerHTML = navbar(0, "Dashboard active") + navbar(3, "User setting active") + navbar(0, "Collapsed", true);
+
+  host.addEventListener("click", (e) => {
+    const link = e.target.closest(".vrb-nav");
+    const handle = e.target.closest(".vrb-navbar__handle");
+    if (link) {
+      e.preventDefault();
+      link.closest("ul").querySelectorAll(".vrb-nav").forEach((a) => a.removeAttribute("aria-current"));
+      link.setAttribute("aria-current", "page");
+    }
+    if (handle) handle.closest(".vrb-navbar").classList.toggle("vrb-navbar--collapsed");
+  });
+</script>
+</body>
+</html>

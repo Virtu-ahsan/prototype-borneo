@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sesi virtual - VR Borneo Admin Portal</title>
+<link rel="icon" href="../../brand/assets/logo/favicon.ico">
+<link rel="stylesheet" href="../../ui/vr-button.css">
+<link rel="stylesheet" href="../../ui/vr-nav-button.css">
+<link rel="stylesheet" href="../../ui/vr-navbar.css">
+<link rel="stylesheet" href="../../ui/vr-select.css">
+<link rel="stylesheet" href="../../ui/vr-alert.css">
+<link rel="stylesheet" href="../../ui/vr-header.css">
+<link rel="stylesheet" href="../../ui/vr-badge.css">
+<link rel="stylesheet" href="../../ui/vr-card-summary.css">
+<link rel="stylesheet" href="../../ui/vr-table.css">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body data-nav="session">
+<script src="portal.js"></script>
+<main class="portal">
+  <header class="vrb-header"><img src="../../ui/assets/icons/header-session.svg" alt=""><h1 class="vrb-header__title">Sesi virtual</h1></header>
+  <div class="vrb-alert vrb-alert--info"><span>Passing grade yang diterapkan saat ini adalah <strong>80%</strong>. Anda dapat melakukan perubahan passing grade dengan klik <a href="#" data-missing="Pengaturan passing grade">di sini</a></span></div>
+  <div id="notice" role="status"></div>
+
+  <div class="period">
+    <button class="vrb-btn vrb-btn--secondary" type="button" id="export"><img class="vrb-btn__icon" src="../../ui/assets/icons/export.svg" alt="">Eksport hasil sesi (periodik)</button>
+    <label class="vrb-select"><span class="vrb-select__label">Periode</span><select class="vrb-select__control" id="period">
+      <option value="all">Semua periode</option>
+      <option value="today">Hari ini</option>
+      <option value="week">7 hari terakhir</option>
+      <option value="month">Bulan ini</option>
+    </select></label>
+  </div>
+
+  <section class="vrb-card vrb-card--counts" aria-label="Ringkasan sesi">
+    <div class="vrb-card__group" id="status-counts"></div>
+    <div class="vrb-card__group vrb-card__group--columns" id="module-counts"></div>
+  </section>
+
+  <section class="vrb-table" aria-label="Daftar sesi">
+    <form class="vrb-table__toolbar" id="filters">
+      <label class="vrb-select"><span class="vrb-select__label">Cari</span><input class="vrb-select__control" type="search" name="search" placeholder="Nama atau nomor"></label>
+      <label class="vrb-select"><span class="vrb-select__label">Tanggal</span><input class="vrb-select__control" type="date" name="day"></label>
+      <label class="vrb-select"><span class="vrb-select__label">Tipe sesi</span><select class="vrb-select__control" name="type"><option value="">Semua tipe</option><option>Karyawan</option><option>Guest</option></select></label>
+      <label class="vrb-select"><span class="vrb-select__label">Materi</span><select class="vrb-select__control" name="module"><option value="">Semua materi</option></select></label>
+      <label class="vrb-select"><span class="vrb-select__label">Instruktur</span><select class="vrb-select__control" name="instructor"><option value="">Semua instruktur</option></select></label>
+      <button class="vrb-btn vrb-btn--secondary vrb-btn--icon-only" type="button" id="more-toggle" aria-label="Filter lain" aria-expanded="false" aria-controls="more"><img class="vrb-btn__icon" src="../../ui/assets/icons/filter.svg" alt=""></button>
+      <a class="vrb-btn vrb-btn--secondary" href="create-session.html" data-create><img class="vrb-btn__icon" src="../../ui/assets/icons/add.svg" alt="">Tambah sesi guest</a>
+      <a class="vrb-btn vrb-btn--primary add" href="create-session.html" data-create><img class="vrb-btn__icon" src="../../ui/assets/icons/add.svg" alt="">Tambah sesi</a>
+      <div class="vrb-table__more" id="more" hidden>
+        <label class="vrb-select"><span class="vrb-select__label">Status</span><select class="vrb-select__control" name="status">
+          <option value="">Semua status</option>
+          <option value="pending">Pending</option>
+          <option value="passed">Lulus</option>
+          <option value="failed">Gagal</option>
+          <option value="expired">Expired &amp; abandoned</option>
+        </select></label>
+        <button class="vrb-btn vrb-btn--tertiary" type="reset">Reset filter</button>
+      </div>
+    </form>
+    <div class="vrb-table__scroll" id="scroll" tabindex="0" role="region" aria-label="Tabel sesi">
+      <table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+    <div class="vrb-table__footer">
+      <select class="vrb-btn vrb-btn--secondary vrb-table__size" id="size" aria-label="Jumlah baris per halaman">
+        <option value="10">10 Rows per page</option>
+        <option value="25">25 Rows per page</option>
+        <option value="100">100 Rows per page</option>
+      </select>
+      <span class="vrb-table__count" id="count" role="status"></span>
+      <nav class="vrb-table__pages" id="pages" aria-label="Halaman"></nav>
+    </div>
+  </section>
+</main>
+
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <form class="vrb-card" method="dialog">
+    <h2 class="vrb-card__title" id="confirm-title">Hapus sesi?</h2>
+    <p id="confirm-text"></p>
+    <div class="vrb-card__actions">
+      <button class="vrb-btn vrb-btn--tertiary" value="cancel">Batal</button>
+      <button class="vrb-btn vrb-btn--danger" value="delete">Hapus sesi</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="session-setup.js"></script>
+<script src="sessions.js"></script>
+<script src="session-list.js"></script>
+</body>
+</html>

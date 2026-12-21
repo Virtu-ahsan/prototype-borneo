@@ -1,0 +1,18 @@
+/* VR Borneo status badge. Source: Figma "[2026] VR Borneo", in nodes 8023:14660 and 8023:14567.
+   Figma has only Pending. The other four are a proposal (2026-12-21). They use the colors of the
+   card summary icons. The red is darker, so that the white text has a contrast above 4.5. */
+@import url("vr-tokens.css");
+
+.vrb-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 4px;
+  color: var(--vrb-neutral-100);
+  font: 600 14px/16px var(--vrb-font-ui);
+  white-space: nowrap;
+}
+.vrb-badge--pending { background: var(--vrb-pending); }
+.vrb-badge--lulus { background: var(--vrb-success); color: var(--vrb-neutral-0); }
+.vrb-badge--gagal { background: color-mix(in srgb, var(--vrb-danger), black 8%); color: var(--vrb-neutral-0); }
+.vrb-badge--expired,
+.vrb-badge--abandoned { background: var(--vrb-neutral-60); color: var(--vrb-neutral-0); }

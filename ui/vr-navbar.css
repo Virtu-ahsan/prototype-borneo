@@ -1,0 +1,72 @@
+/* VR Borneo navbar. Source: Figma "[2026] VR Borneo", node 7507:343.
+   Uses .vrb-nav (vr-nav-button.css) and .vrb-btn (vr-button.css). Set the active item with aria-current="page". */
+@import url("vr-tokens.css");
+
+:root {
+  --vrb-navbar-width: 323px;
+  --vrb-navbar-height: 781px;
+}
+
+.vrb-navbar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  width: var(--vrb-navbar-width);
+  height: var(--vrb-navbar-height);
+  padding-bottom: 16px;
+  background: var(--vrb-neutral-0);
+  box-shadow: 8px 8px 4px #00000040;
+}
+
+.vrb-navbar__brand {
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  height: 78px;
+  padding-top: 5px;
+  border-bottom: 1px solid var(--vrb-neutral-20);
+}
+.vrb-navbar__logo { display: block; height: 56px; max-width: 100%; }
+
+.vrb-navbar__handle {
+  position: absolute;
+  top: 23px;
+  right: -18px;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 7px solid var(--vrb-primary-20);
+  border-radius: 50%;
+  background: var(--vrb-primary-5);
+  cursor: pointer;
+}
+.vrb-navbar__handle:focus-visible { outline: 2px solid var(--vrb-primary-40); outline-offset: 2px; }
+
+.vrb-navbar__list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 0 16px;
+  list-style: none;
+}
+.vrb-navbar .vrb-nav { width: 100%; }
+/* Figma uses #F5F5F5 for the chevron. That color is not visible on white. */
+.vrb-nav__chevron { flex: none; width: 20px; height: 20px; margin-left: auto; fill: var(--vrb-neutral-40); }
+
+.vrb-navbar__logout { flex: none; margin: 0 16px; }
+
+/* Collapsed: icons only. Figma has no design for this state. */
+.vrb-navbar--collapsed { --vrb-navbar-width: 72px; }
+.vrb-navbar--collapsed :is(.vrb-nav__label, .vrb-nav__chevron) { display: none; }
+.vrb-navbar--collapsed .vrb-navbar__logo { width: 52px; height: auto; }
+.vrb-navbar--collapsed .vrb-navbar__handle img { transform: rotate(180deg); }
+.vrb-navbar--collapsed .vrb-navbar__logout { gap: 0; padding-inline: 0; font-size: 0; }

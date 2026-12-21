@@ -1,0 +1,34 @@
+/* VR Borneo shared tokens. Source: variables in Figma "[2026] VR Borneo".
+   Each component file imports this file. The font is local because the site has no internet.
+   Inter is the only font (user decision, 2026-12-21). Figma also shows Roboto and Sarabun. */
+@font-face {
+  font-family: "Inter";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("assets/fonts/inter-latin.woff2") format("woff2");
+}
+
+:root {
+  --vrb-neutral-0: #FFFFFF;
+  --vrb-neutral-5: #F5F6F6;
+  --vrb-neutral-20: #CDD0D4;
+  --vrb-neutral-30: #AAAEB6;
+  --vrb-neutral-40: #808790;
+  --vrb-neutral-60: #565A64;
+  --vrb-neutral-100: #1E1F22;
+  --vrb-primary-5: #DFF6F2;
+  --vrb-primary-20: #298E7D;
+  --vrb-primary-30: #206F62;
+  --vrb-primary-40: #15803D;
+  --vrb-primary-50: #174F46;
+  --vrb-primary-60: #0E2F2A;
+  --vrb-danger: #E23636;
+  --vrb-warning: #EE9222;
+  --vrb-success: #007C13;
+  --vrb-info: #0000FF;
+  --vrb-pending: #F9BF63;
+  --vrb-danger-action: #FE3E41;
+  --vrb-elevation: 4px 4px 4px #00000033;
+
+  --vrb-font-ui: "Inter", system-ui, sans-serif;
+}

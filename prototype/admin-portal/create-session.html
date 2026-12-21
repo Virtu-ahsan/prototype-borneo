@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tambah sesi - VR Borneo Admin Portal</title>
+<link rel="icon" href="../../brand/assets/logo/favicon.ico">
+<link rel="stylesheet" href="../../ui/vr-button.css">
+<link rel="stylesheet" href="../../ui/vr-nav-button.css">
+<link rel="stylesheet" href="../../ui/vr-navbar.css">
+<link rel="stylesheet" href="../../ui/vr-select.css">
+<link rel="stylesheet" href="../../ui/vr-alert.css">
+<link rel="stylesheet" href="../../ui/vr-header.css">
+<link rel="stylesheet" href="../../ui/vr-breadcrumb.css">
+<link rel="stylesheet" href="../../ui/vr-card-summary.css">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body data-nav="session">
+<script src="portal.js"></script>
+<main class="portal">
+  <header class="vrb-header"><img src="../../ui/assets/icons/header-session.svg" alt=""><h1 class="vrb-header__title">Sesi virtual</h1></header>
+  <div class="vrb-alert vrb-alert--info"><span>Passing grade yang diterapkan saat ini adalah <strong>80%</strong>.</span></div>
+  <nav aria-label="Breadcrumb"><ol class="vrb-breadcrumb"><li><a class="vrb-btn vrb-btn--tertiary" href="session-list.html">Root directory</a></li><li><span aria-current="page">Tambah sesi</span></li></ol></nav>
+
+  <form id="form">
+    <section class="vrb-card">
+      <h2 class="vrb-card__title">Informasi sesi</h2>
+      <div class="fields">
+        <label class="vrb-select"><span class="vrb-select__label">Tanggal</span><input class="vrb-select__control" type="datetime-local" name="date" required></label>
+        <label class="vrb-select"><span class="vrb-select__label">Nama karyawan</span><select class="vrb-select__control" name="employee" required><option value="">Pilih karyawan</option></select></label>
+        <label class="vrb-select"><span class="vrb-select__label">Nomor karyawan</span><input class="vrb-select__control" name="employeeNumber" placeholder="Terisi otomatis" readonly></label>
+        <label class="vrb-select"><span class="vrb-select__label">Instruktur</span><select class="vrb-select__control" name="instructor" required><option value="">Pilih instruktur</option></select></label>
+        <label class="vrb-select"><span class="vrb-select__label">Materi</span><select class="vrb-select__control" name="module">
+          <option value="P5M">Area P5M</option>
+          <option disabled>Change shift (belum tersedia)</option>
+          <option disabled>Jalan (RCI) (belum tersedia)</option>
+          <option disabled>Disposal (DCI) (belum tersedia)</option>
+          <option disabled>Front (FCI) (belum tersedia)</option>
+          <option disabled>Drilling &amp; blasting (belum tersedia)</option>
+        </select></label>
+        <label class="vrb-select"><span class="vrb-select__label">Shift</span><select class="vrb-select__control" name="shift"><option>Day shift</option><option>Night shift</option></select></label>
+        <label class="vrb-select"><span class="vrb-select__label">Cuaca</span><select class="vrb-select__control" name="weather"><option>Clear</option><option>Fog</option><option>Heavy rain</option></select></label>
+      </div>
+    </section>
+
+    <div class="columns">
+      <section class="vrb-card">
+        <h2 class="vrb-card__title">Kondisi operator</h2>
+        <div class="acts" id="acts"></div>
+      </section>
+
+      <div class="side">
+        <section class="vrb-card">
+          <h2 class="vrb-card__title">Ringkasan Not-good</h2>
+          <dl class="summary" id="summary" aria-live="polite"></dl>
+        </section>
+        <section class="vrb-card">
+          <h2 class="vrb-card__title"><label for="note">Catatan sesi</label></h2>
+          <textarea class="note" id="note" name="note" placeholder="Contoh: Refresher cuti Q2 2025"></textarea>
+        </section>
+        <div class="vrb-alert vrb-alert--warning" id="no-faults"><span>Semua operator Good. Sesi ini tidak dapat menilai apakah GL menemukan masalah.</span></div>
+        <div id="saved" role="status"></div>
+        <div class="actions">
+          <button class="vrb-btn vrb-btn--tertiary" type="reset">Atur ulang</button>
+          <button class="vrb-btn vrb-btn--primary" type="submit">Simpan sesi</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</main>
+
+<script src="session-setup.js"></script>
+<script src="sessions.js"></script>
+<script src="create-session.js"></script>
+</body>
+</html>

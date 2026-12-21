@@ -1,0 +1,87 @@
+/* VR Borneo selection field. Source: Figma "[2026] VR Borneo", node 8014:6343.
+   Use an <input> for the text field and a <select> for the dropdown.
+   Sizes (label / value): small 14/14, medium 14/16 (Figma "state3"), large 16/16. */
+@import url("vr-tokens.css");
+
+:root {
+  --vrb-select-width: 220px;
+  --vrb-select-height: 34px;
+  --vrb-select-radius: 6px;
+  --vrb-select-bg: var(--vrb-primary-5);
+  --vrb-select-border: var(--vrb-neutral-30);
+  --vrb-select-text: var(--vrb-neutral-100);
+  --vrb-select-placeholder: var(--vrb-neutral-40);
+  --vrb-select-focus: var(--vrb-primary-40);
+}
+
+.vrb-select {
+  --_label: 14px;
+  --_value: 14px;
+  --_notch: 2px;
+  --_notch-bg: var(--vrb-select-bg);
+  position: relative;
+  display: block;
+  width: var(--vrb-select-width);
+  font: 400 var(--_value)/normal var(--vrb-font-ui);
+  letter-spacing: 0.15px;
+}
+.vrb-select--medium { --_value: 16px; }
+.vrb-select--large { --_label: 16px; --_value: 16px; --_notch: 1px; --_notch-bg: var(--vrb-neutral-5); }
+
+/* The label sits on the top border. Its background is a thin strip that cuts the border line. */
+.vrb-select__label {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  height: var(--_notch);
+  padding: 0 4px;
+  background: var(--_notch-bg);
+  color: var(--vrb-select-text);
+  font-size: var(--_label);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.vrb-select--large .vrb-select__label { letter-spacing: 0; }
+
+.vrb-select__control {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--vrb-select-height);
+  margin: 0;
+  padding: var(--_notch) 11px 0 17px;
+  border: 1px solid var(--vrb-select-border);
+  border-radius: var(--vrb-select-radius);
+  background: var(--vrb-select-bg);
+  color: var(--vrb-select-text);
+  font: inherit;
+  letter-spacing: inherit;
+}
+.vrb-select__control::placeholder { color: var(--vrb-select-placeholder); opacity: 1; }
+
+select.vrb-select__control {
+  appearance: none;
+  padding-right: 39px;
+  background: var(--vrb-select-bg) url("assets/icons/arrow-drop-down.svg") no-repeat right 11px center / 20px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.vrb-select__control[type="search"] {
+  appearance: none;
+  padding-right: 39px;
+  background: var(--vrb-select-bg) url("assets/icons/search.svg") no-repeat right 11px center / 20px;
+}
+.vrb-select__control::-webkit-search-cancel-button { display: none; }
+
+/* An empty option is the placeholder. */
+select.vrb-select__control:has(option[value=""]:checked) { color: var(--vrb-select-placeholder); }
+select.vrb-select__control option { color: var(--vrb-select-text); }
+
+.vrb-select__control:user-invalid { border-color: var(--vrb-danger); }
+
+.vrb-select__control:focus-visible {
+  outline: 2px solid var(--vrb-select-focus);
+  outline-offset: 2px;
+}

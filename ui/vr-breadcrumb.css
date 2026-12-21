@@ -1,0 +1,18 @@
+/* VR Borneo breadcrumb. Source: Figma "[2026] VR Borneo", nodes 8020:10760 and 8023:11869 (current page).
+   Links are tertiary buttons (vr-button.css). The current page is text with aria-current="page". */
+@import url("vr-tokens.css");
+
+.vrb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  color: var(--vrb-neutral-100);
+  font: 400 16px/normal var(--vrb-font-ui);
+  list-style: none;
+}
+.vrb-breadcrumb li { display: flex; align-items: center; gap: 12px; min-height: 34px; }
+.vrb-breadcrumb li + li::before { content: "/"; font-weight: 600; }
+.vrb-breadcrumb [aria-current="page"] { padding: 0 12px; color: var(--vrb-primary-60); }

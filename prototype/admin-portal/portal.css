@@ -1,0 +1,102 @@
+/* Admin portal layout. Source: Figma "[2026] VR Borneo", session detail 8020:9335.
+   The create screen has no Figma design. It uses the parts of the detail screen. */
+* { box-sizing: border-box; }
+body {
+  display: flex;
+  margin: 0;
+  background: var(--vrb-neutral-5);
+  color: var(--vrb-neutral-100);
+  font: 400 16px/normal var(--vrb-font-ui);
+}
+
+/* Shell */
+.vrb-navbar { --vrb-navbar-height: 100vh; position: sticky; top: 0; z-index: 2; flex: none; }
+.portal { flex: 1; min-width: 0; padding: 16px 24px 16px 17px; }
+.portal, .portal__content, #form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
+.portal .vrb-alert { width: 100%; }
+.portal .vrb-alert strong { color: var(--vrb-primary-40); }
+
+.portal .vrb-alert a { color: inherit; font-weight: 700; }
+.portal .vrb-alert--info a { color: var(--vrb-info); }
+
+/* Session list */
+#notice:empty { display: none; }
+.period { --vrb-btn-radius: 8px; --vrb-select-width: 196px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; padding: 4px 0; }
+.add { min-width: 194px; }
+dialog { width: min(440px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 8px; background: none; box-shadow: var(--vrb-elevation); }
+dialog::backdrop { background: #1E1F2280; }
+dialog .vrb-card { padding: 20px; }
+dialog p { margin: 0 0 12px; line-height: 1.5; }
+
+.vrb-card__title { margin-bottom: 8px; }
+.fields { --vrb-select-width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px 8px; }
+
+.columns { display: grid; grid-template-columns: minmax(0, 928fr) minmax(300px, 613fr); gap: 16px; align-items: start; }
+.side { position: sticky; top: 16px; display: grid; gap: 12px; }
+
+/* Acts */
+.acts { display: grid; gap: 16px; }
+.act { padding: 16px; border-radius: 8px; background: var(--vrb-neutral-5); }
+.act summary { display: flex; align-items: center; gap: 8px; min-height: 34px; font-weight: 600; cursor: pointer; list-style: none; }
+.act summary::-webkit-details-marker { display: none; }
+.act summary img { margin: 9px; }
+.act:not([open]) summary img { transform: rotate(180deg); }
+.act__name { flex: 1; }
+.act__hint { margin: 0 0 8px; font-size: 14px; }
+.act ol { display: grid; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.act li { display: grid; grid-template-columns: 24px minmax(90px, 1fr) auto minmax(0, 1.6fr); gap: 8px 16px; align-items: center; }
+
+/* Session detail: duration, score and the result of each operator */
+.portal__content[hidden] { display: none; }
+.result { display: grid; gap: 8px; margin: 0; }
+.result div { display: flex; justify-content: space-between; }
+.result dt { display: flex; align-items: center; gap: 8px; }
+.result img { width: 20px; height: 20px; }
+.result dd, .act__points { margin: 0; font-weight: 700; word-spacing: 4px; }
+.is-zero { color: var(--vrb-neutral-40); }
+.is-good { color: var(--vrb-success); }
+.is-notgood { color: var(--vrb-danger); }
+.act--result li { grid-template-columns: 24px minmax(90px, 1fr) auto 82px minmax(0, 1fr) minmax(0, 1fr) 24px; gap: 8px; }
+.act--result li img { display: block; }
+
+/* Good / Not-good switch: two native radio buttons */
+.switch { display: inline-flex; border: 1px solid var(--vrb-neutral-30); border-radius: 6px; background: var(--vrb-neutral-0); }
+.switch label { position: relative; cursor: pointer; }
+.switch input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.switch span { display: block; padding: 6px 12px; border-radius: 5px; font-size: 14px; line-height: 20px; }
+.switch :checked + span { color: var(--vrb-neutral-0); font-weight: 600; }
+.switch [value="good"]:checked + span { background: var(--vrb-success); }
+.switch [value="notgood"]:checked + span { background: var(--vrb-danger); }
+.switch :focus-visible + span { outline: 2px solid var(--vrb-primary-40); outline-offset: 2px; }
+
+/* Summary */
+.summary { display: grid; gap: 8px; margin: 0; }
+.summary div { display: flex; justify-content: space-between; padding: 10px 12px; border-radius: 8px; background: var(--vrb-neutral-5); }
+.summary dd { margin: 0; font-weight: 700; }
+.note {
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  padding: 10px;
+  border: 1px solid var(--vrb-neutral-20);
+  border-radius: 5px;
+  background: var(--vrb-primary-5);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+.note--tall { min-height: 404px; }
+.note::placeholder { color: var(--vrb-neutral-40); font-style: italic; }
+.note:focus-visible, .act summary:focus-visible { outline: 2px solid var(--vrb-primary-40); outline-offset: 2px; }
+#saved:empty { display: none; }
+.vrb-card__actions { align-items: center; }
+.actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+@media (max-width: 1500px) {
+  .columns { grid-template-columns: minmax(0, 1fr) 300px; }
+  .act--result li { grid-template-columns: 24px 90px auto 82px minmax(0, 1fr) minmax(0, 1fr) 24px; }
+}
+@media (max-width: 1240px) {
+  .columns { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; }
+}

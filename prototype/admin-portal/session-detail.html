@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Detail sesi - VR Borneo Admin Portal</title>
+<link rel="icon" href="../../brand/assets/logo/favicon.ico">
+<link rel="stylesheet" href="../../ui/vr-button.css">
+<link rel="stylesheet" href="../../ui/vr-nav-button.css">
+<link rel="stylesheet" href="../../ui/vr-navbar.css">
+<link rel="stylesheet" href="../../ui/vr-alert.css">
+<link rel="stylesheet" href="../../ui/vr-header.css">
+<link rel="stylesheet" href="../../ui/vr-breadcrumb.css">
+<link rel="stylesheet" href="../../ui/vr-badge.css">
+<link rel="stylesheet" href="../../ui/vr-card-summary.css">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body data-nav="session">
+<script src="portal.js"></script>
+<main class="portal">
+  <header class="vrb-header"><img src="../../ui/assets/icons/header-session.svg" alt=""><h1 class="vrb-header__title">Sesi virtual</h1></header>
+  <div class="vrb-alert vrb-alert--info"><span>Passing grade yang diterapkan saat ini adalah <strong>80%</strong>.</span></div>
+  <div id="notice" role="status"></div>
+  <nav aria-label="Breadcrumb"><ol class="vrb-breadcrumb"><li><a class="vrb-btn vrb-btn--tertiary" href="session-list.html">Root directory</a></li><li><span aria-current="page" id="crumb"></span></li></ol></nav>
+
+  <div class="portal__content" id="content">
+    <section class="vrb-card" aria-label="Informasi sesi">
+      <div class="vrb-card__actions">
+        <button class="vrb-btn vrb-btn--secondary vrb-btn--icon-only" type="button" aria-label="Edit sesi" data-missing="Edit sesi"><img class="vrb-btn__icon" src="../../ui/assets/icons/edit.svg" alt=""></button>
+        <button class="vrb-btn vrb-btn--primary" type="button" data-missing="Jalankan sesi"><img class="vrb-btn__icon" src="../../ui/assets/icons/play.svg" alt="">Jalankan sesi sekarang</button>
+      </div>
+      <div class="vrb-card__details" id="details"></div>
+    </section>
+
+    <div class="columns">
+      <section class="vrb-card" aria-label="Hasil sesi">
+        <dl class="result" id="result"></dl>
+        <div class="acts" id="acts"></div>
+      </section>
+
+      <form class="vrb-card side" id="note-form">
+        <h2 class="vrb-card__title"><label for="observation">Catatan observasi</label></h2>
+        <textarea class="note note--tall" id="observation" placeholder="Tulis komen disini..."></textarea>
+        <div class="vrb-card__actions"><span id="saved" role="status"></span><button class="vrb-btn vrb-btn--secondary"><img class="vrb-btn__icon" src="../../ui/assets/icons/save.svg" alt="">Simpan catatan</button></div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<script src="session-setup.js"></script>
+<script src="sessions.js"></script>
+<script src="session-detail.js"></script>
+</body>
+</html>

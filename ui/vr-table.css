@@ -1,0 +1,93 @@
+/* VR Borneo table. Source: Figma "[2026] VR Borneo", nodes 8023:14568 (table) and 8020:9298 (action buttons).
+   Uses .vrb-select, .vrb-btn and .vrb-badge. Set a width on the narrow <th> elements only. The other columns share the free width. */
+@import url("vr-tokens.css");
+
+:root { --vrb-table-height: 588px; }
+
+.vrb-table {
+  --vrb-btn-radius: 8px;
+  --vrb-select-width: auto;
+  border: 1px solid var(--vrb-neutral-20);
+  border-radius: 8px;
+  background: var(--vrb-neutral-0);
+  box-shadow: var(--vrb-elevation);
+  color: var(--vrb-neutral-100);
+  font: 400 16px/normal var(--vrb-font-ui);
+}
+
+.vrb-table__toolbar { display: flex; flex-wrap: wrap; gap: 12px 8px; padding: 15px 15px 16px; }
+.vrb-table__toolbar .vrb-select { flex: 1 1 150px; }
+/* In a filter, "all" is a value and not a placeholder. */
+.vrb-table__toolbar select { --vrb-select-placeholder: var(--vrb-select-text); }
+/* Second row, opened with the filter button */
+.vrb-table__more { display: flex; flex-basis: 100%; gap: 8px; }
+.vrb-table__more[hidden] { display: none; }
+.vrb-table__more .vrb-select { flex: 0 1 240px; }
+
+/* The header color continues to the left and right edge, but the rows have a 16px margin. */
+.vrb-table__scroll {
+  overflow: auto;
+  max-height: var(--vrb-table-height);
+  padding: 0 15px;
+  background: linear-gradient(var(--vrb-neutral-20) 1px, var(--vrb-neutral-5) 1px 35px, var(--vrb-neutral-20) 35px) no-repeat top / 100% 36px;
+}
+.vrb-table__scroll:focus-visible { outline: 2px solid var(--vrb-primary-40); }
+.vrb-table table { width: 100%; min-width: 1440px; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.vrb-table :is(th, td) {
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 12px;
+  overflow: hidden;
+  border-right: 1px solid var(--vrb-neutral-20);
+  letter-spacing: 0.17px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vrb-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 36px;
+  border-block: 1px solid var(--vrb-neutral-20);
+  background: var(--vrb-neutral-5);
+  font-weight: 700;
+}
+.vrb-table tbody tr:nth-child(even) { background: var(--vrb-neutral-5); }
+
+.vrb-table__sort {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.vrb-table__sort:focus-visible { outline: 2px solid var(--vrb-primary-40); outline-offset: -2px; }
+
+/* Active sort. Figma has no design for it. Set aria-sort on the <th> and use arrow-drop-down.svg. */
+.vrb-table th[aria-sort="ascending"] img { transform: rotate(180deg); }
+
+.vrb-table__actions { display: inline-flex; gap: 4px; vertical-align: middle; }
+
+.vrb-table__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 7px;
+  border-top: 1px solid var(--vrb-neutral-20);
+}
+/* Rows per page: a <select> that looks like the secondary button, also on hover */
+.vrb-btn.vrb-table__size {
+  appearance: none;
+  padding-right: 34px;
+  border-color: var(--vrb-primary-50);
+  background: var(--vrb-primary-5) url("assets/icons/expand-less-dark.svg") no-repeat right 10px center;
+  color: var(--vrb-primary-50);
+}
+.vrb-table__count { flex: 1; letter-spacing: 0.15px; text-align: right; }
+.vrb-table__pages { display: flex; gap: 4px; }

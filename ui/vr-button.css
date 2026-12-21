@@ -1,0 +1,96 @@
+/* VR Borneo button. Source: Figma "[2026] VR Borneo", node 5502:3734.
+   Variants: primary, secondary, tertiary, danger (from the table action buttons, node 8020:9298). States: default, hover, pressed, disabled.
+   Layouts: label only, icon left, icon right, icon only. */
+@import url("vr-tokens.css");
+
+:root {
+  --vrb-btn-font: var(--vrb-font-ui);
+  --vrb-btn-height: 34px;
+  --vrb-btn-radius: 12px;
+  --vrb-btn-radius-icon: 8px;
+  --vrb-btn-gap: 8px;
+  --vrb-btn-icon: 16px;
+  --vrb-btn-focus: var(--vrb-primary-40);
+}
+
+.vrb-btn {
+  --_bg: transparent;
+  --_fg: var(--vrb-neutral-0);
+  --_border: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vrb-btn-gap);
+  box-sizing: border-box;
+  min-height: var(--vrb-btn-height);
+  padding: 6.5px 10.5px;
+  border: 1.5px solid var(--_border);
+  border-radius: var(--vrb-btn-radius);
+  background: var(--_bg);
+  color: var(--_fg);
+  font: 600 16px/1 var(--vrb-btn-font);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 80ms ease, color 80ms ease;
+}
+
+.vrb-btn:focus-visible {
+  outline: 2px solid var(--vrb-btn-focus);
+  outline-offset: 2px;
+}
+
+.vrb-btn__icon {
+  flex: none;
+  width: var(--vrb-btn-icon);
+  height: var(--vrb-btn-icon);
+  fill: none;
+  stroke: currentColor;
+}
+
+.vrb-btn--icon-right { flex-direction: row-reverse; }
+
+.vrb-btn--icon-only {
+  width: var(--vrb-btn-height);
+  padding: 0;
+  border-radius: var(--vrb-btn-radius-icon);
+}
+
+/* Primary */
+.vrb-btn--primary { --_bg: var(--vrb-primary-30); }
+.vrb-btn--primary:hover { --_bg: var(--vrb-primary-40); }
+.vrb-btn--primary:active { --_bg: var(--vrb-primary-50); }
+
+/* Secondary */
+.vrb-btn--secondary { --_bg: var(--vrb-primary-5); --_fg: var(--vrb-primary-50); --_border: var(--vrb-primary-50); }
+.vrb-btn--secondary:hover { --_bg: var(--vrb-primary-40); --_fg: var(--vrb-neutral-0); --_border: transparent; }
+.vrb-btn--secondary:active { --_bg: var(--vrb-primary-50); --_fg: var(--vrb-neutral-0); --_border: transparent; }
+
+/* Danger. Figma has only the default state. Hover and pressed follow the secondary button. */
+.vrb-btn--danger { --_bg: #FE818533; --_fg: var(--vrb-danger-action); --_border: var(--vrb-danger-action); }
+.vrb-btn--danger:hover { --_bg: var(--vrb-danger-action); --_fg: var(--vrb-neutral-0); }
+.vrb-btn--danger:active { --_bg: var(--vrb-danger); --_fg: var(--vrb-neutral-0); --_border: var(--vrb-danger); }
+
+/* Tertiary */
+.vrb-btn--tertiary { --_fg: var(--vrb-primary-30); }
+.vrb-btn--tertiary:hover { --_fg: var(--vrb-primary-40); }
+.vrb-btn--tertiary:hover:not(:active, :disabled, [aria-disabled="true"], :has(.vrb-btn__icon)) { text-decoration: underline; }
+.vrb-btn--tertiary:active { --_bg: var(--vrb-primary-5); --_fg: var(--vrb-primary-50); }
+
+/* An <img> icon has a fixed color. Make it white on a filled button. */
+.vrb-btn--primary img,
+.vrb-btn:is(.vrb-btn--secondary, .vrb-btn--danger):is(:hover, :active) img { filter: brightness(0) invert(1); }
+
+/* Disabled */
+.vrb-btn:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  --_bg: var(--vrb-neutral-20);
+  --_fg: var(--vrb-neutral-40);
+  --_border: transparent;
+}
+.vrb-btn--tertiary:is(:disabled, [aria-disabled="true"]) { --_bg: transparent; }
+.vrb-btn.vrb-btn:is(:disabled, [aria-disabled="true"]) img { filter: grayscale(1) opacity(0.6); }
+
+@media (prefers-reduced-motion: reduce) {
+  .vrb-btn { transition: none; }
+}

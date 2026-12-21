@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>VR Borneo - Nav button</title>
+<link rel="stylesheet" href="vr-nav-button.css">
+<style>
+  body { margin: 0; padding: 24px; background: #E8E8E8; font-family: "Inter", system-ui, sans-serif; }
+  nav { display: flex; flex-direction: column; gap: 12px; width: 260px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="vrb-icon-report" viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></symbol>
+  <symbol id="vrb-icon-star" viewBox="0 0 24 24"><path d="m12 17.27 6.18 3.73-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></symbol>
+</svg>
+
+<nav aria-label="Demo">
+  <a class="vrb-nav" href="#report">
+    <span class="vrb-nav__item">
+      <svg class="vrb-nav__icon" aria-hidden="true"><use href="#vrb-icon-report"/></svg>
+      <span class="vrb-nav__label">Report</span>
+    </span>
+    <span class="vrb-nav__indicator"></span>
+  </a>
+  <a class="vrb-nav" href="#hover">
+    <span class="vrb-nav__item">
+      <svg class="vrb-nav__icon" aria-hidden="true"><use href="#vrb-icon-star"/></svg>
+      <span class="vrb-nav__label">Hover me</span>
+    </span>
+    <span class="vrb-nav__indicator"></span>
+  </a>
+  <a class="vrb-nav" href="#active" aria-current="page">
+    <span class="vrb-nav__item">
+      <svg class="vrb-nav__icon" aria-hidden="true"><use href="#vrb-icon-star"/></svg>
+      <span class="vrb-nav__label">Active</span>
+    </span>
+    <span class="vrb-nav__indicator"></span>
+  </a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,42 @@
+/* VR Borneo alert. Source: Figma "[2026] VR Borneo", node 8029:20304.
+   States: danger, warning, success, info. The state class also sets the icon. Sizes: small (default), large.
+   Set role="alert" for danger and warning, and role="status" for success and info. */
+@import url("vr-tokens.css");
+
+:root {
+  --vrb-alert-width: 320px;
+  --vrb-alert-radius: 6px;
+  --vrb-alert-text: var(--vrb-neutral-100);
+}
+
+.vrb-alert {
+  --_space: 8px;
+  --_icon-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: var(--_space);
+  box-sizing: border-box;
+  width: var(--vrb-alert-width);
+  max-width: 100%;
+  padding: calc(var(--_space) - 1px);
+  border: 1px solid var(--_border);
+  border-radius: var(--vrb-alert-radius);
+  background: var(--_bg);
+  color: var(--vrb-alert-text);
+  font: 400 16px/normal var(--vrb-font-ui);
+  letter-spacing: 0.15px;
+}
+.vrb-alert::before {
+  content: "";
+  flex: none;
+  width: var(--_icon-size);
+  height: var(--_icon-size);
+  background: var(--_icon) center / contain no-repeat;
+}
+.vrb-alert[hidden] { display: none; }
+.vrb-alert--large { --_space: 12px; --_icon-size: 24px; }
+
+.vrb-alert--danger { --_border: var(--vrb-danger); --_bg: #FE818526; --_icon: url("assets/icons/alert-danger.svg"); }
+.vrb-alert--warning { --_border: var(--vrb-warning); --_bg: #FEDB5D33; --_icon: url("assets/icons/alert-warning.svg"); }
+.vrb-alert--success { --_border: var(--vrb-success); --_bg: #32D74B26; --_icon: url("assets/icons/alert-success.svg"); }
+.vrb-alert--info { --_border: var(--vrb-info); --_bg: #0000FF1A; --_icon: url("assets/icons/alert-info.svg"); }

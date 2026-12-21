@@ -1,0 +1,21 @@
+/* VR Borneo page header. Source: Figma "[2026] VR Borneo", node 8014:6153.
+   One icon (28px) and the page title. Icons: assets/icons/header-*.svg. */
+@import url("vr-tokens.css");
+
+.vrb-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  height: 60px;
+  padding: 0 22px;
+  border-radius: 8px;
+  background: var(--vrb-neutral-0);
+  box-shadow: var(--vrb-elevation);
+}
+.vrb-header__title {
+  margin: 0;
+  color: var(--vrb-neutral-100);
+  font: 700 20px/24px var(--vrb-font-ui);
+  letter-spacing: 0.15px;
+}
