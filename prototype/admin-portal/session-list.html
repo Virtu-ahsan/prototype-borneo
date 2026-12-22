@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../../ui/vr-badge.css">
 <link rel="stylesheet" href="../../ui/vr-card-summary.css">
 <link rel="stylesheet" href="../../ui/vr-table.css">
+<link rel="stylesheet" href="../../ui/vr-tab.css">
 <link rel="stylesheet" href="portal.css">
 </head>
 <body data-nav="session">
@@ -47,8 +48,8 @@
       <label class="vrb-select"><span class="vrb-select__label">Materi</span><select class="vrb-select__control" name="module"><option value="">Semua materi</option></select></label>
       <label class="vrb-select"><span class="vrb-select__label">Instruktur</span><select class="vrb-select__control" name="instructor"><option value="">Semua instruktur</option></select></label>
       <button class="vrb-btn vrb-btn--secondary vrb-btn--icon-only" type="button" id="more-toggle" aria-label="Filter lain" aria-expanded="false" aria-controls="more"><img class="vrb-btn__icon" src="../../ui/assets/icons/filter.svg" alt=""></button>
-      <a class="vrb-btn vrb-btn--secondary" href="create-session.html" data-create><img class="vrb-btn__icon" src="../../ui/assets/icons/add.svg" alt="">Tambah sesi guest</a>
-      <a class="vrb-btn vrb-btn--primary add" href="create-session.html" data-create><img class="vrb-btn__icon" src="../../ui/assets/icons/add.svg" alt="">Tambah sesi</a>
+      <button class="vrb-btn vrb-btn--secondary" type="button" disabled title="Belum tersedia di prototype ini"><img class="vrb-btn__icon" src="../../ui/assets/icons/add.svg" alt="">Tambah sesi guest</button>
+      <button class="vrb-btn vrb-btn--primary add" type="button" id="create-open" aria-haspopup="dialog"><img class="vrb-btn__icon" src="../../ui/assets/icons/add.svg" alt="">Tambah sesi</button>
       <div class="vrb-table__more" id="more" hidden>
         <label class="vrb-select"><span class="vrb-select__label">Status</span><select class="vrb-select__control" name="status">
           <option value="">Semua status</option>
@@ -75,6 +76,47 @@
   </section>
 </main>
 
+<dialog class="create" id="create" aria-labelledby="create-title">
+  <form class="create__box" id="create-form" novalidate>
+    <header class="create__head">
+      <h2 id="create-title">Tambah sesi</h2>
+      <button class="vrb-btn vrb-btn--tertiary vrb-btn--icon-only" type="button" data-close aria-label="Tutup"><img class="vrb-btn__icon" src="../../ui/assets/icons/close.svg" alt=""></button>
+    </header>
+    <div class="create__body">
+      <div class="vrb-tabs vrb-tabs--block" role="tablist" aria-label="Langkah">
+        <button class="vrb-btn vrb-btn--tertiary" type="button" role="tab" id="tab-detail" aria-controls="panel-detail" aria-selected="true">Detail sesi<img class="vrb-btn__icon" id="done-detail" src="../../ui/assets/icons/check-dark.svg" alt="(lengkap)" hidden></button>
+        <button class="vrb-btn vrb-btn--tertiary" type="button" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="false" tabindex="-1" disabled title="Pilih materi dulu">Pengaturan sesi<img class="vrb-btn__icon" id="done-setup" src="../../ui/assets/icons/check-dark.svg" alt="(lengkap)" hidden></button>
+      </div>
+      <section class="create__panel create__panel--border" id="panel-detail" role="tabpanel" aria-labelledby="tab-detail">
+        <label class="vrb-select"><span class="vrb-select__label">Tanggal</span><input class="vrb-select__control" type="date" name="date" required></label>
+        <label class="vrb-select"><span class="vrb-select__label">Karyawan</span><select class="vrb-select__control" name="employee" required><option value="">Pilih karyawan...</option></select></label>
+        <label class="vrb-select"><span class="vrb-select__label">Materi</span><select class="vrb-select__control" name="module" required><option value="">Pilih materi...</option></select></label>
+      </section>
+      <section class="create__panel" id="panel-setup" role="tabpanel" aria-labelledby="tab-setup" hidden>
+        <div class="create__bar">
+          <p>Kondisi <b>“Not good”</b> pada materi ‘<b id="module-name"></b>’</p>
+          <div class="random">
+            <button class="vrb-btn vrb-btn--secondary" type="button" id="random-toggle" aria-expanded="false" aria-controls="random"><img class="vrb-btn__icon" src="../../ui/assets/icons/shuffle.svg" alt="">Acak kondisi ‘Not-good’</button>
+            <div class="random__pop" id="random" hidden>
+              <label class="vrb-select vrb-select--large"><span class="vrb-select__label">Kondisi not good</span><input class="vrb-select__control" type="number" name="count" min="1" step="1" inputmode="numeric"><span class="random__max" id="random-max"></span></label>
+              <button class="vrb-btn vrb-btn--secondary" type="button" id="random-apply"><img class="vrb-btn__icon" src="../../ui/assets/icons/shuffle.svg" alt="">Acak kondisi ‘Not-good’</button>
+            </div>
+          </div>
+        </div>
+        <hr>
+        <div class="create__lists">
+          <ul class="acts-pick" id="acts-pick" aria-label="Aktivitas"></ul>
+          <div class="ops" id="ops" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+    <footer class="create__foot">
+      <button class="vrb-btn vrb-btn--secondary" type="button" data-close><img class="vrb-btn__icon" src="../../ui/assets/icons/close-dark.svg" alt="">Tutup</button>
+      <button class="vrb-btn vrb-btn--primary" type="submit" id="create-submit" disabled><img class="vrb-btn__icon" src="../../ui/assets/icons/add.svg" alt="">Tambahkan sesi</button>
+    </footer>
+  </form>
+</dialog>
+
 <dialog id="confirm" aria-labelledby="confirm-title">
   <form class="vrb-card" method="dialog">
     <h2 class="vrb-card__title" id="confirm-title">Hapus sesi?</h2>
@@ -89,5 +131,6 @@
 <script src="session-setup.js"></script>
 <script src="sessions.js"></script>
 <script src="session-list.js"></script>
+<script src="session-create.js"></script>
 </body>
 </html>

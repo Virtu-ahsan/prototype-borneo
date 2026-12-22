@@ -142,15 +142,6 @@ $("confirm").addEventListener("close", () => {
   notify("success", "Sesi dihapus.");
 });
 
-if (!CREATE_ENABLED) {
-  document.querySelectorAll("[data-create]").forEach((button) => {
-    button.removeAttribute("href");
-    button.setAttribute("role", "link");
-    button.setAttribute("aria-disabled", "true");
-    button.title = "Pembuatan sesi dinonaktifkan untuk sementara";
-  });
-}
-
 $("export").addEventListener("click", () => {
   const list = sortSessions(inSelectedPeriod(), "date", -1);
   const link = document.createElement("a");
@@ -162,7 +153,11 @@ $("export").addEventListener("click", () => {
   notify("success", `${list.length} sesi diekspor ke ${link.download}.`);
 });
 
-// The create screen can be open in another tab.
+// A new session from the dialog, or a change in another tab
+document.addEventListener("sessions:changed", () => {
+  sessions = loadSessions();
+  render();
+});
 window.addEventListener("storage", () => {
   sessions = loadSessions();
   render();

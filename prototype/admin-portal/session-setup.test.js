@@ -1,7 +1,7 @@
 // Run: node --test
 const test = require("node:test");
 const assert = require("node:assert");
-const { P5M, itemId, buildSetup, scoreSession } = require("./session-setup.js");
+const { P5M, itemId, buildSetup, scoreSession, maxFaults, randomFaults } = require("./session-setup.js");
 
 test("P5M has 28 items and at most 22 faults", () => {
   assert.equal(P5M.acts.flatMap((a) => a.items).length, 28);
@@ -31,6 +31,24 @@ test("score follows the example in p5m-scoring-rules.md", () => {
   // Before the session there is no answer and no point.
   const pending = scoreSession(P5M, { setup });
   assert.deepEqual([pending.points, pending.found, pending.acts[0].items[0].answer], [0, 0, null]);
+});
+
+test("random Not-good: the count is exact and Observasi final has 1 at most", () => {
+  assert.equal(maxFaults(P5M), 22);
+  let seed = 1;
+  const random = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  for (const count of [1, 5, 12, 21, 22]) {
+    for (let run = 0; run < 50; run++) {
+      const faults = randomFaults(P5M, count, random);
+      assert.equal(faults.size, count);
+      assert.ok([...faults].filter((id) => id.startsWith("P5M-OF-")).length <= 1);
+    }
+  }
+  // 22 is every item of the first three acts and one operator of Observasi final.
+  const all = randomFaults(P5M, 22, random);
+  assert.equal([...all].filter((id) => !id.startsWith("P5M-OF-")).length, 21);
+  assert.throws(() => randomFaults(P5M, 23), RangeError);
+  assert.throws(() => randomFaults(P5M, 0), RangeError);
 });
 
 test("item IDs are unique and follow the Unity format", () => {

@@ -61,7 +61,10 @@
   font: inherit;
   letter-spacing: inherit;
 }
-.vrb-select__control::placeholder { color: var(--vrb-select-placeholder); opacity: 1; }
+.vrb-select__control::placeholder { color: var(--vrb-select-placeholder); font-style: italic; opacity: 1; }
+/* Date: the Figma calendar icon, and the placeholder style while it is empty */
+.vrb-select__control::-webkit-calendar-picker-indicator { width: 20px; height: 20px; padding: 0; background: url("assets/icons/calendar.svg") center / 20px no-repeat; cursor: pointer; }
+.vrb-select__control[type="date"]:invalid::-webkit-datetime-edit { color: var(--vrb-select-placeholder); font-style: italic; }
 
 select.vrb-select__control {
   appearance: none;
@@ -78,8 +81,8 @@ select.vrb-select__control {
 .vrb-select__control::-webkit-search-cancel-button { display: none; }
 
 /* An empty option is the placeholder. */
-select.vrb-select__control:has(option[value=""]:checked) { color: var(--vrb-select-placeholder); }
-select.vrb-select__control option { color: var(--vrb-select-text); }
+select.vrb-select__control:has(option[value=""]:checked) { color: var(--vrb-select-placeholder); font-style: italic; }
+select.vrb-select__control option { color: var(--vrb-select-text); font-style: normal; }
 
 .vrb-select__control:user-invalid { border-color: var(--vrb-danger); }
 

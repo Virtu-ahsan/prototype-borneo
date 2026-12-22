@@ -13,4 +13,7 @@
   background: var(--vrb-neutral-0);
   box-shadow: 4px 4px 4px #00000040;
 }
+/* Full width, for example in a dialog (Figma flow 8051:32890) */
+.vrb-tabs--block { display: flex; width: 100%; background: var(--vrb-neutral-5); box-shadow: none; }
+.vrb-tabs--block .vrb-btn { flex: 1; }
 .vrb-tabs .vrb-btn[aria-selected="true"] { --_bg: var(--vrb-primary-5); --_fg: var(--vrb-primary-50); text-decoration: none; }

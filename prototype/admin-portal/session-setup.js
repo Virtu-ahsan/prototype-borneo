@@ -69,4 +69,26 @@ function scoreSession(module, { setup, answers }) {
   };
 }
 
-if (typeof module !== "undefined") module.exports = { P5M, itemId, buildSetup, scoreSession };
+// Highest number of Not-good items: all items, but maxFaults in an act (P5M: 7 + 7 + 7 + 1 = 22).
+const maxFaults = (module) => module.acts.reduce((sum, act) => sum + (act.maxFaults ?? act.items.length), 0);
+
+// Random Not-good items for the "Acak kondisi" button. Each act keeps its maxFaults.
+function randomFaults(module, count, random = Math.random) {
+  if (!Number.isInteger(count) || count < 1 || count > maxFaults(module)) throw new RangeError(`count must be 1 to ${maxFaults(module)}`);
+  const pool = module.acts.flatMap((act) => act.items.map((_, i) => ({ act, id: itemId(act, i) })));
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const faults = new Set();
+  const perAct = new Map();
+  for (const { act, id } of pool) {
+    if (faults.size === count) break;
+    if ((perAct.get(act) ?? 0) === (act.maxFaults ?? act.items.length)) continue;
+    faults.add(id);
+    perAct.set(act, (perAct.get(act) ?? 0) + 1);
+  }
+  return faults;
+}
+
+if (typeof module !== "undefined") module.exports = { P5M, itemId, buildSetup, scoreSession, maxFaults, randomFaults };

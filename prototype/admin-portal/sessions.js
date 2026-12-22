@@ -2,9 +2,6 @@
 // Needs session-setup.js.
 if (typeof require !== "undefined") Object.assign(globalThis, require("./session-setup.js"));
 
-// Session creation is off for now (user decision, 2026-12-21). Set to true to open create-session.html again.
-const CREATE_ENABLED = false;
-
 // Module IDs: ModuleCatalog.asset in the Unity repo.
 const MODULES = {
   P5M: "Area P5M", HotSeatChangeShift: "Change shift", RCI: "Jalan (RCI)",
