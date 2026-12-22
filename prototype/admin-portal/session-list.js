@@ -119,27 +119,19 @@ document.querySelector(".vrb-card--counts").addEventListener("click", ({ target 
   $("scroll").focus();
 });
 
-let deleteId;
-$("rows").addEventListener("click", ({ target }) => {
+$("create-open").addEventListener("click", () => openSessionForm());
+
+$("rows").addEventListener("click", async ({ target }) => {
   const button = target.closest("[data-action]");
   if (!button) return;
-  if (button.dataset.action !== "delete") {
-    notifyMissing({ edit: "Edit sesi", run: "Jalankan sesi" }[button.dataset.action]);
-    return;
-  }
   const session = sessions.find((s) => s.id === button.dataset.id);
-  deleteId = session.id;
-  $("confirm-text").textContent = `Sesi ${MODULES[session.setup.moduleId]} untuk ${session.employee} akan dihapus. Tindakan ini tidak dapat dibatalkan.`;
-  $("confirm").returnValue = "";
-  $("confirm").showModal();
-});
-$("confirm").addEventListener("close", () => {
-  if ($("confirm").returnValue !== "delete") return;
-  // Read again, because another tab can have a new session.
-  sessions = loadSessions().filter((s) => s.id !== deleteId);
-  saveSessions(sessions);
-  render();
-  notify("success", "Sesi dihapus.");
+  if (button.dataset.action === "run") notifyMissing("Jalankan sesi");
+  if (button.dataset.action === "edit") openSessionForm(session);
+  if (button.dataset.action === "delete" && await confirmDelete(session)) {
+    const deleted = deletePendingSession(session.id);
+    notify(deleted ? "success" : "danger", deleted ? `Sesi ${session.employee} dihapus.` : "Sesi tidak dihapus: sesi ini sudah dihapus atau tidak lagi Pending.");
+    document.dispatchEvent(new Event("sessions:changed"));
+  }
 });
 
 $("export").addEventListener("click", () => {

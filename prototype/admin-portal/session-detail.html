@@ -14,6 +14,10 @@
 <link rel="stylesheet" href="../../ui/vr-breadcrumb.css">
 <link rel="stylesheet" href="../../ui/vr-badge.css">
 <link rel="stylesheet" href="../../ui/vr-card-summary.css">
+<link rel="stylesheet" href="../../ui/vr-select.css">
+<link rel="stylesheet" href="../../ui/vr-tab.css">
+<link rel="stylesheet" href="../../ui/vr-list-card.css">
+<link rel="stylesheet" href="../../ui/vr-selection.css">
 <link rel="stylesheet" href="portal.css">
 </head>
 <body data-nav="session">
@@ -27,8 +31,9 @@
   <div class="portal__content" id="content">
     <section class="vrb-card" aria-label="Informasi sesi">
       <div class="vrb-card__actions">
-        <button class="vrb-btn vrb-btn--secondary vrb-btn--icon-only" type="button" aria-label="Edit sesi" data-missing="Edit sesi"><img class="vrb-btn__icon" src="../../ui/assets/icons/edit.svg" alt=""></button>
-        <button class="vrb-btn vrb-btn--primary" type="button" data-missing="Jalankan sesi"><img class="vrb-btn__icon" src="../../ui/assets/icons/play.svg" alt="">Jalankan sesi sekarang</button>
+        <button class="vrb-btn vrb-btn--secondary vrb-btn--icon-only" type="button" id="edit" aria-label="Edit sesi" title="Edit sesi" data-pending><img class="vrb-btn__icon" src="../../ui/assets/icons/edit.svg" alt=""></button>
+        <button class="vrb-btn vrb-btn--danger vrb-btn--icon-only" type="button" id="delete" aria-label="Hapus sesi" title="Hapus sesi" data-pending><img class="vrb-btn__icon" src="../../ui/assets/icons/delete.svg" alt=""></button>
+        <button class="vrb-btn vrb-btn--primary" type="button" data-missing="Jalankan sesi" data-pending><img class="vrb-btn__icon" src="../../ui/assets/icons/play.svg" alt="">Jalankan sesi sekarang</button>
       </div>
       <div class="vrb-card__details" id="details"></div>
     </section>
@@ -51,5 +56,6 @@
 <script src="session-setup.js"></script>
 <script src="sessions.js"></script>
 <script src="session-detail.js"></script>
+<script src="session-form.js"></script>
 </body>
 </html>

@@ -1,4 +1,5 @@
-const session = loadSessions().find((s) => s.id === new URLSearchParams(location.search).get("id"));
+const sessionId = new URLSearchParams(location.search).get("id");
+let session = loadSessions().find((s) => s.id === sessionId);
 
 const longDate = (iso) => {
   const date = new Date(iso);
@@ -30,8 +31,10 @@ function render() {
   ].map(([title, iconName, text]) => `<div class="vrb-item vrb-item--detail" title="${title}"><span class="vrb-item__icon">${icon(iconName, "")}</span><span class="vrb-item__label">${text === null
     ? `<span class="vrb-badge vrb-badge--${session.status.toLowerCase()}">${session.status}</span>` : escapeHtml(text)}</span></div>`).join("");
 
-  document.querySelectorAll("[data-missing]").forEach((button) => {
+  // Edit, delete and start are only for a Pending session.
+  document.querySelectorAll("[data-pending]").forEach((button) => {
     button.disabled = session.status !== "Pending";
+    button.title = button.disabled ? "Hanya untuk sesi Pending" : button.getAttribute("aria-label") ?? "";
   });
   $("observation").value = session.observation ?? "";
 
@@ -53,12 +56,32 @@ function render() {
     </details>`).join("");
 }
 
-if (session) render();
-else {
+function notFound() {
   $("content").hidden = true;
   $("crumb").textContent = "Tidak ditemukan";
-  notify("danger", "Sesi tidak ditemukan. Buka sesi dari daftar sesi.");
+  notify("danger", "Sesi tidak ditemukan. Sesi ini mungkin sudah dihapus. Buka sesi dari daftar sesi.");
 }
+if (session) render();
+else notFound();
+
+$("edit").addEventListener("click", () => openSessionForm(session));
+$("delete").addEventListener("click", async () => {
+  if (!await confirmDelete(session)) return;
+  if (deletePendingSession(session.id)) {
+    flash("success", `Sesi ${session.employee} dihapus.`);
+    location.href = "session-list.html";
+  } else {
+    notify("danger", "Sesi tidak dihapus: sesi ini sudah dihapus atau tidak lagi Pending.");
+  }
+});
+// After an edit, or a change in another tab
+const reload = () => {
+  session = loadSessions().find((s) => s.id === sessionId);
+  if (session) render();
+  else notFound();
+};
+document.addEventListener("sessions:changed", reload);
+window.addEventListener("storage", reload);
 
 $("observation").addEventListener("input", () => $("saved").textContent = "");
 $("note-form").addEventListener("submit", (event) => {

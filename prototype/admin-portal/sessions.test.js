@@ -1,7 +1,10 @@
 // Run: node --test
 const test = require("node:test");
 const assert = require("node:assert");
-const { sampleSessions, inPeriod, filterSessions, sortSessions, toCsv, isoDay } = require("./sessions.js");
+// A small localStorage for the update and delete tests
+const store = new Map();
+globalThis.localStorage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)), clear: () => store.clear() };
+const { sampleSessions, inPeriod, filterSessions, sortSessions, toCsv, isoDay, loadSessions, updatePendingSession, deletePendingSession } = require("./sessions.js");
 
 const TODAY = "2026-03-03";
 const list = sampleSessions(TODAY);
@@ -38,6 +41,26 @@ test("sort does not change the input, and no score counts as the lowest score", 
   assert.equal(sortSessions(list, "score", 1)[0].score, null);
   assert.equal(sortSessions(list, "module", 1)[0].setup.moduleId, "P5M");
   assert.equal(ids(list), before);
+});
+
+test("update and delete change only Pending sessions", () => {
+  localStorage.clear();
+  const all = loadSessions();
+  const pending = all.find((s) => s.status === "Pending");
+  const finished = all.find((s) => s.status === "Lulus");
+  assert.equal(updatePendingSession(pending.id, { weather: "Fog", status: "Lulus", id: "other" }), true);
+  const updated = loadSessions().find((s) => s.id === pending.id);
+  assert.equal(updated.weather, "Fog");
+  assert.equal(updated.status, "Pending", "status and id do not change");
+  assert.equal(updated.createdAt, pending.createdAt);
+  assert.match(updated.updatedAt, /^\d{4}-\d\d-\d\dT\d\d:\d\d$/);
+  assert.equal(updatePendingSession(finished.id, { weather: "Fog" }), false);
+  assert.equal(loadSessions().find((s) => s.id === finished.id).weather, finished.weather);
+  assert.equal(deletePendingSession(finished.id), false);
+  assert.equal(deletePendingSession(pending.id), true);
+  assert.equal(loadSessions().length, all.length - 1);
+  assert.equal(deletePendingSession(pending.id), false, "a deleted session cannot be deleted again");
+  assert.equal(updatePendingSession(pending.id, { weather: "Clear" }), false, "or changed");
 });
 
 test("CSV escapes quotes and stops formulas", () => {

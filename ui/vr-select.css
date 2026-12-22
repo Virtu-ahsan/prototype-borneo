@@ -86,6 +86,11 @@ select.vrb-select__control option { color: var(--vrb-select-text); font-style: n
 
 .vrb-select__control:user-invalid { border-color: var(--vrb-danger); }
 
+/* Disabled (no Figma design yet): grey field, grey text, and a label strip of the same grey */
+.vrb-select:has(.vrb-select__control:disabled) { --vrb-select-bg: var(--vrb-neutral-5); }
+.vrb-select:has(.vrb-select__control:disabled) .vrb-select__label { color: var(--vrb-neutral-50); }
+.vrb-select__control:disabled { color: var(--vrb-neutral-50); opacity: 1; cursor: not-allowed; }
+
 .vrb-select__control:focus-visible {
   outline: 2px solid var(--vrb-select-focus);
   outline-offset: 2px;

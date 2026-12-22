@@ -99,6 +99,32 @@ function loadSessions() {
   return updated;
 }
 
+// Only a Pending session can change: a session with a result is a training record.
+// Both read the storage again, because another tab can have changed it. They return false when the change is not allowed.
+function updatePendingSession(id, changes) {
+  const sessions = loadSessions();
+  const index = sessions.findIndex((s) => s.id === id);
+  if (index < 0 || sessions[index].status !== "Pending") return false;
+  const now = new Date();
+  sessions[index] = { ...sessions[index], ...changes, id, status: "Pending", updatedAt: `${isoDay(now)}T${now.toTimeString().slice(0, 5)}` };
+  saveSessions(sessions);
+  return true;
+}
+function deletePendingSession(id) {
+  const sessions = loadSessions();
+  const session = sessions.find((s) => s.id === id);
+  if (!session || session.status !== "Pending") return false;
+  saveSessions(sessions.filter((s) => s !== session));
+  return true;
+}
+
+// The question before a delete, on the list and on the detail page
+const confirmDelete = (session) => askConfirm({
+  title: "Hapus sesi?",
+  text: `Sesi ${MODULES[session.setup.moduleId]} untuk ${session.employee} pada ${new Date(session.date).toLocaleDateString("id-ID", { dateStyle: "long" })} akan dihapus. Tindakan ini tidak dapat dibatalkan.`,
+  confirmLabel: "Hapus sesi",
+});
+
 const PERIODS = {
   all: () => true,
   today: (day, today) => day === today,
@@ -136,4 +162,4 @@ function toCsv(sessions) {
     .map((row) => row.map(cell).join(",")).join("\r\n");
 }
 
-if (typeof module !== "undefined") module.exports = { sampleSessions, inPeriod, filterSessions, sortSessions, toCsv, isoDay };
+if (typeof module !== "undefined") module.exports = { sampleSessions, inPeriod, filterSessions, sortSessions, toCsv, isoDay, loadSessions, updatePendingSession, deletePendingSession };
