@@ -38,6 +38,8 @@ dialog::backdrop { background: #1E1F2280; }
 .create__panel { display: grid; gap: 12px; padding: 12px; border-radius: 8px; background: var(--vrb-neutral-5); --vrb-select-width: 100%; }
 .create__panel[hidden] { display: none; }
 .create__panel--border { border: 1px solid var(--vrb-neutral-20); }
+/* Details: two columns, in the order of Figma frame 8043:2792 (Tanggal | Materi, Karyawan | Instruktur, Shift | Cuaca) */
+.create__panel--fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .create__panel hr { width: 100%; margin: -1px 0 0; border: 0; border-top: 1px solid var(--vrb-neutral-20); }
 .create__bar { display: flex; align-items: center; gap: 16px; }
 .create__bar p { flex: 1; margin: 0; }
