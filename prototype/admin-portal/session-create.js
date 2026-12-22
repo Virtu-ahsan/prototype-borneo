@@ -35,21 +35,24 @@ function renderActs() {
   $("acts-pick").innerHTML = module.acts.map((act, i) => {
     const count = act.items.filter((_, n) => faults.has(itemId(act, n))).length;
     const open = i === openAct;
-    return `<li><button type="button" class="act-pick" data-act="${i}" aria-pressed="${open}">
-      <span class="act-pick__name">${act.name}</span>
-      <span class="act-pick__count">Not good: <b class="${count ? "is-red" : ""}">${count}</b></span>
-      ${icon(open ? "chevron-back" : "chevron-forward", "")}</button></li>`;
+    return `<li><button type="button" class="vrb-list-card" data-act="${i}" aria-pressed="${open}">
+      <span class="vrb-list-card__title">${act.name}</span>
+      <span class="vrb-list-card__meta">Not good: <b class="${count ? "is-red" : ""}">${count}</b></span></button></li>`;
   }).join("");
 }
 
 function renderOperators() {
   const act = openAct === null ? null : model().acts[openAct];
+  // An act with only 1 Not-good (Observasi final) uses radio buttons. A second click on the selected one clears it.
+  const type = act?.maxFaults === 1 ? "radio" : "checkbox";
   $("ops").innerHTML = act ? act.items.map(([, good, bad], n) => {
     const id = itemId(act, n);
-    return `<label class="op"><input type="checkbox" data-id="${id}"${faults.has(id) ? " checked" : ""}>
-      <span class="op__name">Operator ${n + 1}</span>
-      <span class="op__good">Good: <b>${good}</b></span><span class="op__bad">Not-good: <b>${bad}</b></span></label>`;
-  }).join("") + (act.maxFaults ? `<p class="ops__hint">Maksimal ${act.maxFaults} operator Not-good. Pilihan baru menggantikan pilihan sebelumnya.</p>` : "")
+    const hint = type === "radio" ? " (hanya 1 Not-good, klik lagi untuk menghapus)" : "";
+    return `<label class="vrb-selection vrb-selection--danger op" title="Good: ${good} / Not-good: ${bad}${hint}">
+      <input type="${type}" name="op-${act.actId}" data-id="${id}"${faults.has(id) ? " checked" : ""}>
+      <span class="vrb-selection__label">Operator ${n + 1}</span>
+      <span class="vrb-selection__text"><span class="op__good">Good: <b>${good}</b></span><span class="op__bad">Not-good: <b>${bad}</b></span></span></label>`;
+  }).join("")
     : `<div class="ops__empty">${icon("list", "")}<p>Poin checksheet belum dipilih</p></div>`;
 }
 
@@ -105,6 +108,33 @@ $("acts-pick").addEventListener("click", ({ target }) => {
   openAct = Number(button.dataset.act);
   renderOperators();
   update();
+});
+
+// A radio cannot be unchecked by the browser: a click or Space on the selected radio clears it here.
+const clearRadio = (input) => {
+  input.checked = false;
+  faults.delete(input.dataset.id);
+  renderOperators();
+  update();
+};
+// The radio that was already selected when the pointer went down on it. A click on the same radio clears it.
+let pressedRadio = null;
+$("ops").addEventListener("pointerdown", ({ target }) => {
+  const input = target.closest(".op")?.querySelector("[type=radio]");
+  pressedRadio = input?.checked ? input : null;
+});
+$("ops").addEventListener("click", ({ target }) => {
+  if (target.type !== "radio") return;
+  const clear = target === pressedRadio;
+  pressedRadio = null;
+  if (clear) clearRadio(target);
+});
+$("ops").addEventListener("keydown", (event) => {
+  if (event.key !== " " || event.target.type !== "radio" || !event.target.checked) return;
+  event.preventDefault();
+  const { id } = event.target.dataset;
+  clearRadio(event.target);
+  $("ops").querySelector(`[data-id="${id}"]`).focus();
 });
 
 $("ops").addEventListener("change", ({ target }) => {

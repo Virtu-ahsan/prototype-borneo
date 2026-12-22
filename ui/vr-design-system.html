@@ -17,6 +17,8 @@
 <link rel="stylesheet" href="vr-card-summary.css">
 <link rel="stylesheet" href="vr-tab.css">
 <link rel="stylesheet" href="vr-table.css">
+<link rel="stylesheet" href="vr-list-card.css">
+<link rel="stylesheet" href="vr-selection.css">
 <style>
   :root { --ds-bg: #F4F5F7; --ds-text: #1E1F22; --ds-muted: #4B5563; --ds-line: #E5E7EB; }
   * { box-sizing: border-box; }
@@ -81,6 +83,8 @@
     <a href="#card-summary">Card summary</a>
     <a href="#badge">Status badge</a>
     <a href="#tab">Tab</a>
+    <a href="#list-card">Card</a>
+    <a href="#selection-button">Selection button</a>
     <a href="#action-buttons">Action buttons</a>
     <a href="#table">Table</a>
   </nav>
@@ -215,6 +219,29 @@
       </div>
     </section>
 
+    <section id="list-card">
+      <h2>Card</h2>
+      <p class="lead">Source node 8047:8931. A button: <code>.vrb-list-card</code> with <code>__title</code> and <code>__meta</code>. Selected: <code>aria-pressed="true"</code>. Click a card to select it.</p>
+      <div class="demo" id="list-cards" style="max-width:600px">
+        <button class="vrb-list-card" type="button" aria-pressed="false"><span class="vrb-list-card__title">Observasi attitude</span><span class="vrb-list-card__meta">Not good: 0</span></button>
+        <button class="vrb-list-card" type="button" aria-pressed="true"><span class="vrb-list-card__title">Observasi kelengkapan</span><span class="vrb-list-card__meta">Not good: 2</span></button>
+        <button class="vrb-list-card" type="button" aria-pressed="false"><span class="vrb-list-card__title">Cek fit to work</span><span class="vrb-list-card__meta">Not good: 0</span></button>
+      </div>
+    </section>
+
+    <section id="selection-button">
+      <h2>Selection button</h2>
+      <p class="lead">Source node 8047:10617. A <code>label.vrb-selection</code> with a checkbox or a radio, <code>__label</code> and <code>__text</code>. <code>--danger</code>: red when selected.</p>
+      <div class="demo" style="grid-template-columns:repeat(3, minmax(0, 260px))">
+        <label class="vrb-selection"><input type="checkbox"><span class="vrb-selection__label">Checkbox</span><span class="vrb-selection__text">Idle</span></label>
+        <label class="vrb-selection"><input type="checkbox" checked><span class="vrb-selection__label">Checkbox</span><span class="vrb-selection__text">Selected</span></label>
+        <label class="vrb-selection vrb-selection--danger"><input type="checkbox" checked><span class="vrb-selection__label">Checkbox</span><span class="vrb-selection__text">Danger</span></label>
+        <label class="vrb-selection"><input type="radio" name="demo-radio"><span class="vrb-selection__label">Radio</span><span class="vrb-selection__text">Idle</span></label>
+        <label class="vrb-selection"><input type="radio" name="demo-radio" checked><span class="vrb-selection__label">Radio</span><span class="vrb-selection__text">Selected</span></label>
+        <label class="vrb-selection vrb-selection--danger"><input type="radio" name="demo-radio-2" checked><span class="vrb-selection__label">Radio</span><span class="vrb-selection__text">Danger, with a long text that ends with three dots</span></label>
+      </div>
+    </section>
+
     <section id="action-buttons">
       <h2>Action buttons</h2>
       <p class="lead">Source node 8020:9298. Icon-only secondary buttons, and <code>.vrb-btn--danger</code> for delete, in <code>.vrb-table__actions</code>.</p>
@@ -317,6 +344,11 @@
     .map(([label, width], i) => `<th scope="col"${width ? ` style="width:${width}px"` : ""}>${i < 2 ? label : `<button class="vrb-table__sort">${label}${img("sort")}</button>`}</th>`).join("");
   document.getElementById("table-body").innerHTML = Array.from({ length: 13 }, (_, i) =>
     `<tr><td>${i + 1}.</td><td>${actions}</td><td>20 Juni 2025</td><td>Andi Wibowo</td><td>100000001</td><td>${i % 2 ? "Change shift" : "Area P5M"}</td><td>${pending}</td><td>-</td><td>Refresher Cuti Q2 2025</td></tr>`).join("");
+
+  document.getElementById("list-cards").addEventListener("click", (e) => {
+    const card = e.target.closest(".vrb-list-card");
+    if (card) document.querySelectorAll("#list-cards .vrb-list-card").forEach((c) => c.setAttribute("aria-pressed", c === card));
+  });
 
   const tabs = [...document.querySelectorAll("#tabs [role=tab]")];
   const selectTab = (tab) => {

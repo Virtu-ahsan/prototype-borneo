@@ -1,0 +1,45 @@
+/* VR Borneo selection button. Source: Figma "[2026] VR Borneo", node 8047:10617.
+   A <label> with a checkbox or a radio <input>, a label and a text. States: idle, hover, selected.
+   Long text stays on one line and ends with "...". --danger: red when selected (Not-good in "Tambah sesi"). */
+@import url("vr-tokens.css");
+
+.vrb-selection {
+  --_on: url("assets/icons/checkbox-on.svg");
+  --_off: url("assets/icons/checkbox-blank.svg");
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 34px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--vrb-neutral-70);
+  font: 400 16px/normal var(--vrb-font-ui);
+  cursor: pointer;
+}
+.vrb-selection:has([type="radio"]) { --_on: url("assets/icons/radio-on.svg"); --_off: url("assets/icons/radio-blank.svg"); }
+.vrb-selection--danger { --_on: url("assets/icons/checkbox-notgood.svg"); }
+.vrb-selection--danger:has([type="radio"]) { --_on: url("assets/icons/radio-notgood.svg"); }
+
+.vrb-selection input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  appearance: none;
+  background: var(--_off) center / 20px no-repeat;
+  cursor: pointer;
+}
+.vrb-selection input:checked { background-image: var(--_on); }
+.vrb-selection input:focus-visible { outline: 2px solid var(--vrb-primary-40); outline-offset: 2px; }
+
+.vrb-selection:hover,
+.vrb-selection:has(:checked) { background: var(--vrb-primary-5); }
+/* A selected radio also has a border. */
+.vrb-selection:has([type="radio"]:checked) { border-color: var(--vrb-neutral-20); }
+
+.vrb-selection__label { flex: none; color: var(--vrb-neutral-100); white-space: nowrap; }
+.vrb-selection:has(:checked) .vrb-selection__label { font-weight: 700; }
+.vrb-selection__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

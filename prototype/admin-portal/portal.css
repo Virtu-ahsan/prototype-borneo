@@ -56,30 +56,15 @@ dialog::backdrop { background: #1E1F2280; }
 .random__max { position: absolute; top: 2px; right: 12px; bottom: 0; display: flex; align-items: center; color: var(--vrb-neutral-70); font-size: 14px; font-weight: 700; pointer-events: none; }
 
 .acts-pick { display: grid; gap: 10px; align-content: start; margin: 0; padding: 0; list-style: none; }
-.act-pick { display: flex; align-items: center; gap: 8px; width: 100%; height: 34px; padding: 0 7px 0 15px; border: 1px solid var(--vrb-neutral-20); border-radius: 8px; background: var(--vrb-neutral-0); color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.act-pick[aria-pressed="true"] { border-color: var(--vrb-primary-50); background: var(--vrb-primary-5); }
-.act-pick:focus-visible { outline: 2px solid var(--vrb-primary-40); outline-offset: 2px; }
-.act-pick__name { font-weight: 500; white-space: nowrap; }
-.act-pick__count { flex: 1; color: var(--vrb-neutral-50); font-size: 14px; }
-.act-pick__count b { color: var(--vrb-neutral-100); }
-.act-pick__count b.is-red { color: var(--vrb-danger); }
+.vrb-list-card__meta b { color: var(--vrb-neutral-100); }
+.vrb-list-card__meta b.is-red { color: var(--vrb-danger); }
 
-/* A checked operator is Not-good. Hover shows what a check changes.
-   The list keeps the Figma height and scrolls, because long texts wrap in Inter. */
+/* Operators: selection buttons (ui/vr-selection.css). Selected is Not-good. Hover shows the Not-good text first. */
 .ops { display: grid; gap: 10px; align-content: start; min-height: 0; overflow-y: auto; }
-.op { display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 4px 8px; border-radius: 8px; color: var(--vrb-neutral-70); cursor: pointer; }
-.op:has(:checked) { background: var(--vrb-primary-5); }
-.op input { flex: none; width: 20px; height: 20px; margin: 0; appearance: none; background: url("../../ui/assets/icons/checkbox-blank.svg") center / 20px no-repeat; cursor: pointer; }
-.op input:checked { background-image: url("../../ui/assets/icons/checkbox-notgood.svg"); }
-.op:hover input:not(:checked) { background-image: url("../../ui/assets/icons/checkbox-preview.svg"); }
-.op input:focus-visible { outline: 2px solid var(--vrb-primary-40); outline-offset: 2px; }
-.op__name { flex: none; color: var(--vrb-neutral-100); }
-.op:has(:checked) .op__name { font-weight: 700; }
 .op__good b { color: var(--vrb-success); }
 .op__bad b { color: var(--vrb-danger); }
 .op__bad, .op:is(:hover, :has(:checked)) .op__good { display: none; }
 .op:is(:hover, :has(:checked)) .op__bad { display: inline; }
-.ops__hint { margin: 0; color: var(--vrb-neutral-50); font-size: 14px; }
 .ops__empty { display: grid; place-items: center; align-content: center; gap: 10px; height: 100%; min-height: 298px; color: var(--vrb-neutral-50); font-weight: 600; }
 .ops__empty p { margin: 0; }
 

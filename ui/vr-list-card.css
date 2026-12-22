@@ -1,0 +1,35 @@
+/* VR Borneo card (list item). Source: Figma "[2026] VR Borneo", node 8047:8931.
+   A button with a title, a short meta text and an arrow. States: idle, hover, selected (aria-pressed="true").
+   Used in the "Tambah sesi" dialog to choose an act. */
+@import url("vr-tokens.css");
+
+.vrb-list-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 34px;
+  padding: 0 7px 0 15px;
+  border: 1px solid var(--vrb-neutral-20);
+  border-radius: 8px;
+  background: var(--vrb-neutral-0);
+  color: var(--vrb-neutral-100);
+  font: 400 16px/normal var(--vrb-font-ui);
+  text-align: left;
+  cursor: pointer;
+}
+.vrb-list-card::after {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: url("assets/icons/chevron-forward.svg") center / 16px no-repeat;
+}
+.vrb-list-card:hover { background: var(--vrb-primary-5); }
+.vrb-list-card[aria-pressed="true"] { border-color: var(--vrb-primary-50); background: var(--vrb-primary-5); }
+.vrb-list-card[aria-pressed="true"]::after { background-image: url("assets/icons/chevron-back.svg"); }
+.vrb-list-card:focus-visible { outline: 2px solid var(--vrb-primary-40); outline-offset: 2px; }
+
+.vrb-list-card__title { flex: none; font-weight: 500; white-space: nowrap; }
+.vrb-list-card__meta { flex: 1; min-width: 0; overflow: hidden; color: var(--vrb-neutral-50); font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
