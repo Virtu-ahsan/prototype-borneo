@@ -13,6 +13,9 @@ const STATUS_GROUPS = { pending: ["Pending"], expired: ["Expired", "Abandoned"],
 // Sample people with invented names and numbers. The portal gets the real list from "Daftar karyawan".
 const EMPLOYEES = [["Andi Wibowo", "100000001"], ["Budi Santoso", "100000002"], ["Rian Pratama", "100000003"], ["Agus Wijaya", "100000004"]];
 const INSTRUCTORS = ["Dedi Kurniawan", "Hendra Gunawan"];
+// Shift and weather of the VR scene. The weather list is a proposal (the VR build reads neither yet).
+const SHIFTS = ["Day shift", "Night shift"];
+const WEATHERS = ["Clear", "Fog", "Heavy rain"];
 
 // Local time, because the portal shows the time of the site.
 const isoDay = (date) => [date.getFullYear(), date.getMonth() + 1, date.getDate()].map((n) => String(n).padStart(2, "0")).join("-");

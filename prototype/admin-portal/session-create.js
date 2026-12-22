@@ -1,5 +1,5 @@
 // "Tambah sesi" dialog on the session list. Source: Figma "[2026] VR Borneo", flow 8051:32890.
-// Tab 1: date, employee and material. Tab 2: the Not-good operators of each act, set by hand or at random.
+// Tab 1: date, employee, material, instructor, shift and weather. Tab 2: the Not-good operators of each act, set by hand or at random.
 const create = $("create");
 const form = $("create-form");
 const fields = form.elements;
@@ -12,13 +12,17 @@ let openAct = null;
 fields.employee.insertAdjacentHTML("beforeend", EMPLOYEES.map(([name, number], i) => `<option value="${i}">${escapeHtml(`${name} - ${number}`)}</option>`).join(""));
 fields.module.insertAdjacentHTML("beforeend", Object.entries(MODULES).map(([id, name]) => MODULE_MODELS[id]
   ? `<option value="${id}">${escapeHtml(name)}</option>` : `<option disabled>${escapeHtml(name)} (belum tersedia)</option>`).join(""));
+// Instructor, shift and weather have no Figma design yet. They use the same field as the other details.
+for (const [field, values] of [[fields.instructor, INSTRUCTORS], [fields.shift, SHIFTS], [fields.weather, WEATHERS]]) {
+  field.insertAdjacentHTML("beforeend", values.map((value) => `<option>${escapeHtml(value)}</option>`).join(""));
+}
 $("random-max").textContent = `/ ${MAX_FAULTS}`;
 fields.count.max = MAX_FAULTS;
 fields.count.min = MIN_FAULTS;
 fields.count.placeholder = `${MIN_FAULTS}-${MAX_FAULTS}`;
 
 const model = () => MODULE_MODELS[fields.module.value];
-const detailDone = () => Boolean(fields.date.value && fields.employee.value !== "" && model());
+const detailDone = () => Boolean(fields.date.value && fields.employee.value !== "" && model() && fields.instructor.value && fields.shift.value && fields.weather.value);
 
 function selectTab(id) {
   for (const tab of form.querySelectorAll("[role=tab]")) {
@@ -191,10 +195,9 @@ form.addEventListener("submit", (event) => {
     type: "Karyawan",
     employee,
     employeeNumber,
-    // The frame has no field for these. The instructor is the user who is logged in.
-    instructor: INSTRUCTORS[0],
-    shift: "Day shift",
-    weather: "Clear",
+    instructor: fields.instructor.value,
+    shift: fields.shift.value,
+    weather: fields.weather.value,
     note: "",
     status: "Pending",
     score: null,
