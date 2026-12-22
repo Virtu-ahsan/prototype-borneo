@@ -1,13 +1,15 @@
 /* VR Borneo selection field. Source: Figma "[2026] VR Borneo", node 8014:6343.
    Use an <input> for the text field and a <select> for the dropdown.
-   Sizes (label / value): small 14/14, medium 14/16 (Figma "state3"), large 16/16. */
+   Sizes (label / value): small 14/14, medium 14/16 (Figma "state3"), large 16/16.
+   Updated 2026-12-22: white field. Figma keeps a mint (Primary/5) strip behind the label. The code uses
+   the field color for it, because the mint strip shows as a line on the white field. */
 @import url("vr-tokens.css");
 
 :root {
   --vrb-select-width: 220px;
   --vrb-select-height: 34px;
   --vrb-select-radius: 6px;
-  --vrb-select-bg: var(--vrb-primary-5);
+  --vrb-select-bg: var(--vrb-neutral-0);
   --vrb-select-border: var(--vrb-neutral-30);
   --vrb-select-text: var(--vrb-neutral-100);
   --vrb-select-placeholder: var(--vrb-neutral-40);
@@ -26,7 +28,7 @@
   letter-spacing: 0.15px;
 }
 .vrb-select--medium { --_value: 16px; }
-.vrb-select--large { --_label: 16px; --_value: 16px; --_notch: 1px; --_notch-bg: var(--vrb-neutral-5); }
+.vrb-select--large { --_label: 16px; --_value: 16px; --_notch: 1px; }
 
 /* The label sits on the top border. Its background is a thin strip that cuts the border line. */
 .vrb-select__label {
