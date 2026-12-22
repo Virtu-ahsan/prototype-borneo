@@ -5,6 +5,7 @@ const form = $("create-form");
 const fields = form.elements;
 const MODULE_MODELS = { P5M };
 const MAX_FAULTS = maxFaults(P5M);
+const MIN_FAULTS = minRandomFaults(P5M);
 let faults = new Set();
 let openAct = null;
 
@@ -13,6 +14,8 @@ fields.module.insertAdjacentHTML("beforeend", Object.entries(MODULES).map(([id, 
   ? `<option value="${id}">${escapeHtml(name)}</option>` : `<option disabled>${escapeHtml(name)} (belum tersedia)</option>`).join(""));
 $("random-max").textContent = `/ ${MAX_FAULTS}`;
 fields.count.max = MAX_FAULTS;
+fields.count.min = MIN_FAULTS;
+fields.count.placeholder = `${MIN_FAULTS}-${MAX_FAULTS}`;
 
 const model = () => MODULE_MODELS[fields.module.value];
 const detailDone = () => Boolean(fields.date.value && fields.employee.value !== "" && model());
@@ -64,7 +67,7 @@ function showRandom(open) {
   $("random").hidden = !open;
   $("random-toggle").setAttribute("aria-expanded", open);
   if (open) {
-    fields.count.value = faults.size || "";
+    fields.count.value = faults.size >= MIN_FAULTS ? faults.size : "";
     fields.count.focus();
   }
 }
@@ -120,7 +123,7 @@ $("ops").addEventListener("change", ({ target }) => {
 $("random-toggle").addEventListener("click", () => showRandom(true));
 $("random-apply").addEventListener("click", () => {
   const count = fields.count.valueAsNumber;
-  fields.count.setCustomValidity(Number.isInteger(count) && count >= 1 && count <= MAX_FAULTS ? "" : `Isi angka 1 sampai ${MAX_FAULTS}.`);
+  fields.count.setCustomValidity(Number.isInteger(count) && count >= MIN_FAULTS && count <= MAX_FAULTS ? "" : `Isi angka ${MIN_FAULTS} sampai ${MAX_FAULTS}, minimal 1 per aktivitas.`);
   if (!fields.count.reportValidity()) return;
   faults = randomFaults(model(), count);
   openAct ??= 0;

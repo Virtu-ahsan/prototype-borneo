@@ -72,23 +72,35 @@ function scoreSession(module, { setup, answers }) {
 // Highest number of Not-good items: all items, but maxFaults in an act (P5M: 7 + 7 + 7 + 1 = 22).
 const maxFaults = (module) => module.acts.reduce((sum, act) => sum + (act.maxFaults ?? act.items.length), 0);
 
-// Random Not-good items for the "Acak kondisi" button. Each act keeps its maxFaults.
+// Lowest count for the random setup: one Not-good item in each act (user decision, 2026-12-22).
+const minRandomFaults = (module) => module.acts.length;
+
+// Random Not-good items for the "Acak kondisi" button: at least 1 in each act, and each act keeps its maxFaults.
 function randomFaults(module, count, random = Math.random) {
-  if (!Number.isInteger(count) || count < 1 || count > maxFaults(module)) throw new RangeError(`count must be 1 to ${maxFaults(module)}`);
-  const pool = module.acts.flatMap((act) => act.items.map((_, i) => ({ act, id: itemId(act, i) })));
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
+  const [min, max] = [minRandomFaults(module), maxFaults(module)];
+  if (!Number.isInteger(count) || count < min || count > max) throw new RangeError(`count must be ${min} to ${max}`);
+  const shuffle = (list) => {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list;
+  };
   const faults = new Set();
   const perAct = new Map();
-  for (const { act, id } of pool) {
-    if (faults.size === count) break;
-    if ((perAct.get(act) ?? 0) === (act.maxFaults ?? act.items.length)) continue;
+  const add = (act, id) => {
     faults.add(id);
     perAct.set(act, (perAct.get(act) ?? 0) + 1);
+  };
+  const ids = (act) => act.items.map((_, i) => itemId(act, i));
+  // First one item in each act, then the rest from all items that are left.
+  module.acts.forEach((act) => add(act, shuffle(ids(act))[0]));
+  const pool = shuffle(module.acts.flatMap((act) => ids(act).filter((id) => !faults.has(id)).map((id) => ({ act, id }))));
+  for (const { act, id } of pool) {
+    if (faults.size === count) break;
+    if (perAct.get(act) < (act.maxFaults ?? act.items.length)) add(act, id);
   }
   return faults;
 }
 
-if (typeof module !== "undefined") module.exports = { P5M, itemId, buildSetup, scoreSession, maxFaults, randomFaults };
+if (typeof module !== "undefined") module.exports = { P5M, itemId, buildSetup, scoreSession, maxFaults, minRandomFaults, randomFaults };

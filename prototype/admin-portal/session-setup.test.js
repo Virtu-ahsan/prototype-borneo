@@ -1,7 +1,7 @@
 // Run: node --test
 const test = require("node:test");
 const assert = require("node:assert");
-const { P5M, itemId, buildSetup, scoreSession, maxFaults, randomFaults } = require("./session-setup.js");
+const { P5M, itemId, buildSetup, scoreSession, maxFaults, minRandomFaults, randomFaults } = require("./session-setup.js");
 
 test("P5M has 28 items and at most 22 faults", () => {
   assert.equal(P5M.acts.flatMap((a) => a.items).length, 28);
@@ -33,22 +33,28 @@ test("score follows the example in p5m-scoring-rules.md", () => {
   assert.deepEqual([pending.points, pending.found, pending.acts[0].items[0].answer], [0, 0, null]);
 });
 
-test("random Not-good: the count is exact and Observasi final has 1 at most", () => {
+test("random Not-good: exact count, at least 1 in each act, and Observasi final has 1 at most", () => {
   assert.equal(maxFaults(P5M), 22);
+  assert.equal(minRandomFaults(P5M), 4);
   let seed = 1;
   const random = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
-  for (const count of [1, 5, 12, 21, 22]) {
-    for (let run = 0; run < 50; run++) {
+  const perAct = (faults) => ["OA", "KL", "FW", "OF"].map((act) => [...faults].filter((id) => id.startsWith(`P5M-${act}-`)).length);
+  for (const count of [4, 5, 12, 21, 22]) {
+    for (let run = 0; run < 200; run++) {
       const faults = randomFaults(P5M, count, random);
+      const counts = perAct(faults);
       assert.equal(faults.size, count);
-      assert.ok([...faults].filter((id) => id.startsWith("P5M-OF-")).length <= 1);
+      assert.ok(counts.every((n) => n >= 1), `${count}: ${counts}`);
+      assert.equal(counts[3], 1);
     }
   }
   // 22 is every item of the first three acts and one operator of Observasi final.
   const all = randomFaults(P5M, 22, random);
   assert.equal([...all].filter((id) => !id.startsWith("P5M-OF-")).length, 21);
   assert.throws(() => randomFaults(P5M, 23), RangeError);
-  assert.throws(() => randomFaults(P5M, 0), RangeError);
+  assert.throws(() => randomFaults(P5M, 3), RangeError);
+  // With 4, each act gets exactly one.
+  assert.deepEqual(perAct(randomFaults(P5M, 4, random)), [1, 1, 1, 1]);
 });
 
 test("item IDs are unique and follow the Unity format", () => {
