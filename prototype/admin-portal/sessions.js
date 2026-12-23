@@ -118,13 +118,6 @@ function deletePendingSession(id) {
   return true;
 }
 
-// The question before a delete, on the list and on the detail page
-const confirmDelete = (session) => askConfirm({
-  title: "Hapus sesi?",
-  text: `Sesi ${MODULES[session.setup.moduleId]} untuk ${session.employee} pada ${new Date(session.date).toLocaleDateString("id-ID", { dateStyle: "long" })} akan dihapus. Tindakan ini tidak dapat dibatalkan.`,
-  confirmLabel: "Hapus sesi",
-});
-
 const PERIODS = {
   all: () => true,
   today: (day, today) => day === today,

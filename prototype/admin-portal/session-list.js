@@ -129,7 +129,7 @@ $("rows").addEventListener("click", async ({ target }) => {
   if (button.dataset.action === "edit") openSessionForm(session);
   if (button.dataset.action === "delete" && await confirmDelete(session)) {
     const deleted = deletePendingSession(session.id);
-    notify(deleted ? "success" : "danger", deleted ? `Sesi ${session.employee} dihapus.` : "Sesi tidak dihapus: sesi ini sudah dihapus atau tidak lagi Pending.");
+    toast(deleted ? "success" : "danger", deleted ? "Sesi berhasil dihapus" : "Sesi tidak dihapus: sesi ini sudah dihapus atau tidak lagi Pending.");
     document.dispatchEvent(new Event("sessions:changed"));
   }
 });

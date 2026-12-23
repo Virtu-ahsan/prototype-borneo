@@ -1,5 +1,6 @@
 /* VR Borneo alert. Source: Figma "[2026] VR Borneo", node 8029:20304.
    States: danger, warning, success, info. The state class also sets the icon. Sizes: small (default), large.
+   Types: pop-up (default, in the page) and snack (a toast at the top right, Type=Snack, Size=Default).
    Set role="alert" for danger and warning, and role="status" for success and info. */
 @import url("vr-tokens.css");
 
@@ -40,3 +41,24 @@
 .vrb-alert--warning { --_border: var(--vrb-warning); --_bg: #FEDB5D33; --_icon: url("assets/icons/alert-warning.svg"); }
 .vrb-alert--success { --_border: var(--vrb-success); --_bg: #32D74B26; --_icon: url("assets/icons/alert-success.svg"); }
 .vrb-alert--info { --_border: var(--vrb-info); --_bg: #0000FF1A; --_icon: url("assets/icons/alert-info.svg"); }
+
+/* Snack: a toast. The icon sits in a white circle. Success has a light fill, danger a strong red fill (Figma 8029:20304). */
+.vrb-alert--snack {
+  --_space: 12px;
+  --_icon-size: 24px;
+  align-items: center;
+  padding: 11px 15px;
+  font-weight: 600;
+  box-shadow: 4px 4px 4px #00000040;
+}
+.vrb-alert--snack::before {
+  box-sizing: content-box;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--_icon) center / var(--_icon-size) no-repeat, var(--vrb-neutral-0);
+}
+.vrb-alert--snack.vrb-alert--success { --_bg: #DFF6F2; --_icon: url("assets/icons/toast-success.svg"); }
+.vrb-alert--snack.vrb-alert--success::before { box-shadow: 0 0 0 3px #32D74B99 inset; }
+.vrb-alert--snack.vrb-alert--danger { --_border: var(--vrb-danger-action); --_bg: #FE8185; }
+.vrb-alert--snack.vrb-alert--danger::before { box-shadow: 0 0 0 3px #FFFFFF66 inset; }
+

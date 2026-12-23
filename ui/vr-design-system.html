@@ -306,7 +306,10 @@
   ];
   document.getElementById("alerts").innerHTML = alerts.map(([state, role, text]) =>
     ["", " vrb-alert--large"].map((size) =>
-      `<div class="vrb-alert vrb-alert--${state}${size}" role="${role}">${text}</div>`).join("")).join("");
+      `<div class="vrb-alert vrb-alert--${state}${size}" role="${role}">${text}</div>`).join("")).join("")
+    // Snack (toast): Figma has only success and danger.
+    + [["success", "status", "Sesi berhasil ditambahkan"], ["danger", "alert", "Sesi tidak dihapus: sesi ini tidak lagi Pending."]].map(([state, role, text]) =>
+      `<div class="vrb-alert vrb-alert--snack vrb-alert--${state}" role="${role}">${text}</div>`).join("");
 
   const img = (name, cls = "") => `<img class="${cls}" src="assets/icons/${name}.svg" alt="">`;
   const items = [["Dashboard", "nav-dashboard"], ["Daftar karyawan", "nav-employees"], ["Sesi virtual", "nav-session"], ["User setting", "nav-user-setting", true]];

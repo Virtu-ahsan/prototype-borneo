@@ -1,7 +1,9 @@
 // Session form dialog: "Tambah sesi" (create) and "Edit sesi" (update).
-// Create: Figma flow 8051:32890. Edit has no design yet: it is the same dialog with the data of the session.
+// Create: Figma flow 8051:32890. Edit and the results: Figma flow board 8081:94434.
 // Tab 1: date, material, employee, instructor, shift and weather. Tab 2: the Not-good operators of each act.
 // Use: openSessionForm() to create, openSessionForm(session) to edit a Pending session.
+// openSessionForm(session, { summary: false }) shows only a toast after the save (edit from the detail page).
+// "Tutup" closes without a question (user decision 2026-12-23: the Figma flow has no "Buang perubahan?" step).
 (() => {
   const ASSETS = "../../ui/assets/icons";
   document.body.insertAdjacentHTML("beforeend", `
@@ -56,6 +58,7 @@
   const MAX_FAULTS = maxFaults(P5M);
   const MIN_FAULTS = minRandomFaults(P5M);
   let editing = null; // the session in edit mode, null in create mode
+  let showSummary = true; // the summary dialog after a save
   let faults = new Set();
   let openAct = null;
   let snapshot = "";
@@ -149,8 +152,9 @@
     }
   }
 
-  function openSessionForm(session = null) {
+  function openSessionForm(session = null, { summary = true } = {}) {
     editing = session;
+    showSummary = summary;
     form.reset();
     renderModules();
     $("create-title").textContent = session ? "Edit sesi" : "Tambah sesi";
@@ -180,13 +184,9 @@
   }
   window.openSessionForm = openSessionForm;
 
-  // Close with a question when there are changes that are not saved.
-  async function requestClose() {
-    if (dirty() && !await askConfirm({ title: "Buang perubahan?", text: "Perubahan yang belum disimpan akan hilang.", confirmLabel: "Buang perubahan" })) return;
-    dialog.close();
-  }
+  const requestClose = () => dialog.close();
   form.querySelectorAll("[data-close]").forEach((button) => button.addEventListener("click", requestClose));
-  // Escape closes the popover first, then asks before the dialog closes.
+  // Escape closes the popover first, then the dialog.
   function onEscape(event) {
     event.preventDefault();
     if (!$("random").hidden) {
@@ -308,12 +308,12 @@
       const saved = updatePendingSession(editing.id, changes);
       dialog.close();
       document.dispatchEvent(new Event("sessions:changed"));
-      notify(saved ? "success" : "danger", saved
-        ? `Perubahan sesi ${details.employee} disimpan.`
-        : "Perubahan tidak disimpan: sesi ini sudah dihapus atau tidak lagi Pending.");
+      if (saved && showSummary) showSessionResult(loadSessions().find((s) => s.id === editing.id), "updated");
+      // The toast comes after the summary, so that it shows above it.
+      toast(saved ? "success" : "danger", saved ? "Perubahan disimpan" : "Perubahan tidak disimpan: sesi ini sudah dihapus atau tidak lagi Pending.");
       return;
     }
-    saveSessions([...loadSessions(), {
+    const session = {
       id: crypto.randomUUID(),
       date: `${fields.date.value}T${time}`,
       createdAt: `${isoDay(now)}T${time}`,
@@ -323,9 +323,11 @@
       status: "Pending",
       score: null,
       setup: buildSetup(model(), faults),
-    }]);
+    };
+    saveSessions([...loadSessions(), session]);
     dialog.close();
     document.dispatchEvent(new Event("sessions:changed"));
-    notify("success", `Sesi ${details.employee} ditambahkan dengan status Pending.`);
+    showSessionResult(session, "created");
+    toast("success", "Sesi berhasil ditambahkan");
   });
 })();

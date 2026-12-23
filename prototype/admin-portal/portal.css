@@ -1,5 +1,5 @@
 /* Admin portal layout. Source: Figma "[2026] VR Borneo": session list 8014:3107, session detail 8020:9335,
-   "Tambah sesi" dialog 8051:32890. */
+   "Tambah sesi" dialog 8051:32890, flow board with the summary dialog and toasts 8081:94434. */
 * { box-sizing: border-box; }
 body {
   display: flex;
@@ -25,9 +25,44 @@ body {
 .add { min-width: 194px; }
 dialog { padding: 0; border: 0; border-radius: 8px; background: none; }
 dialog::backdrop { background: #1E1F2280; }
-#confirm { width: min(440px, calc(100vw - 32px)); box-shadow: var(--vrb-elevation); }
-#confirm .vrb-card { padding: 20px; }
-#confirm p { margin: 0 0 12px; line-height: 1.5; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Toast at the top right (ui/vr-alert.css, snack). A popover, so it shows above an open dialog. */
+.toast { inset: 14px 14px auto auto; margin: 0; padding: 0; border: 0; background: none; overflow: visible; }
+
+/* Solid red button for "Hapus sesi". Figma uses a Primary button with a red fill here. It has no danger variant yet. */
+.vrb-btn--danger-solid { --_bg: var(--vrb-danger-action); --_fg: var(--vrb-neutral-0); }
+.vrb-btn--danger-solid:hover { --_bg: var(--vrb-danger); }
+.vrb-btn--danger-solid:active { --_bg: #B32424; }
+.vrb-btn--danger-solid img { filter: brightness(0) invert(1); }
+
+/* Session summary dialog: delete question and the result of a create or an edit (session-summary.js) */
+.summary { width: min(614px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow-y: auto; }
+.summary__box { display: grid; gap: 12px; padding: 11px; border: 1px solid var(--vrb-neutral-20); border-radius: 8px; background: var(--vrb-neutral-0); }
+.summary hr { width: 100%; margin: 0; border: 0; border-top: 1px solid #AAAEB680; }
+.summary__art { justify-self: center; width: 80px; height: 80px; }
+.summary__text { margin: 0; color: #122B18; font-weight: 700; text-align: center; }
+#summary-body { display: grid; gap: 12px; }
+.summary__section { padding: 7px 15px 15px; border: 1px solid #AAAEB699; border-radius: 5px; background: var(--vrb-neutral-5); }
+.summary__section summary { display: flex; align-items: center; gap: 12px; min-height: 34px; font-weight: 600; cursor: pointer; list-style: none; }
+.summary__section summary::-webkit-details-marker { display: none; }
+.summary__section summary:focus-visible { outline: 2px solid var(--vrb-primary-40); outline-offset: 2px; }
+.summary__count { flex: 1; text-align: right; }
+.summary__chevron { margin: 9px 9px 9px auto; }
+.summary__count + .summary__chevron { margin-left: 0; }
+.summary__section:not([open]) .summary__chevron { transform: rotate(180deg); }
+.summary__details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin: 8px 0 0; }
+.summary__details div { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.summary__details dt { display: flex; flex: none; }
+.summary__details dt img { width: 20px; height: 20px; }
+.summary__details dd { margin: 0; overflow: hidden; color: #122B18; text-overflow: ellipsis; white-space: nowrap; }
+.summary__faults { display: grid; gap: 10px; margin: 8px 0 0; padding: 0; list-style: none; }
+.summary__faults li { display: grid; grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr); gap: 8px; align-items: start; }
+.summary__faults span { font-weight: 500; }
+.summary__none { margin: 8px 0 0; color: var(--vrb-neutral-50); }
+.summary__foot { display: grid; gap: 12px; }
+.summary__row { display: flex; gap: 12px; }
+.summary__row .vrb-btn { flex: 1; }
 
 /* "Tambah sesi" dialog */
 .create { width: min(929px, calc(100vw - 32px)); max-height: calc(100vh - 32px); }

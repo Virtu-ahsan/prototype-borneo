@@ -64,14 +64,15 @@ function notFound() {
 if (session) render();
 else notFound();
 
-$("edit").addEventListener("click", () => openSessionForm(session));
+// On this page, the result of an edit is only a toast (Figma "Edit sesi / 8").
+$("edit").addEventListener("click", () => openSessionForm(session, { summary: false }));
 $("delete").addEventListener("click", async () => {
   if (!await confirmDelete(session)) return;
   if (deletePendingSession(session.id)) {
-    flash("success", `Sesi ${session.employee} dihapus.`);
+    flash("success", "Sesi berhasil dihapus");
     location.href = "session-list.html";
   } else {
-    notify("danger", "Sesi tidak dihapus: sesi ini sudah dihapus atau tidak lagi Pending.");
+    toast("danger", "Sesi tidak dihapus: sesi ini sudah dihapus atau tidak lagi Pending.");
   }
 });
 // After an edit, or a change in another tab
