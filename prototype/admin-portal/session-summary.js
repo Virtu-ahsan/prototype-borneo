@@ -1,6 +1,6 @@
 // Session summary dialog: the question before a delete, and the result after a create or an edit.
 // Source: Figma "[2026] VR Borneo", flow board 8081:94434 ("Hapus sesi / 1", "Tambah sesi / 12", "Edit sesi / 5").
-// Needs portal.js, session-setup.js and sessions.js. session-form.js gives "Tambah sesi lain".
+// Styles: ui/vr-dialog.css. Needs portal.js, session-setup.js and sessions.js. session-form.js gives "Tambah sesi lain".
 (() => {
   const MODES = {
     delete: { title: "Hapus sesi", art: "delete-large", text: "Anda yakin akan melakukan penghapusan<br>terhadap sesi berikut?" },
@@ -10,26 +10,25 @@
   const MODULE_MODELS = { P5M };
 
   document.body.insertAdjacentHTML("beforeend", `
-<dialog class="summary" id="summary" aria-labelledby="summary-title" aria-describedby="summary-text">
-  <form class="summary__box" method="dialog">
-    <header class="create__head">
-      <h2 id="summary-title"></h2>
+<dialog class="vrb-dialog" id="summary" aria-labelledby="summary-title" aria-describedby="summary-text">
+  <form class="vrb-dialog__box" method="dialog">
+    <header class="vrb-dialog__head">
+      <h2 class="vrb-dialog__title" id="summary-title"></h2>
       <button class="vrb-btn vrb-btn--tertiary vrb-btn--icon-only" value="close" aria-label="Tutup">${icon("close")}</button>
     </header>
-    <hr>
-    <img class="summary__art" id="summary-art" alt="">
-    <p class="summary__text" id="summary-text"></p>
-    <div id="summary-body"></div>
-    <hr>
-    <footer class="summary__foot" id="summary-foot"></footer>
+    <hr class="vrb-dialog__divider">
+    <img class="vrb-dialog__art" id="summary-art" alt="">
+    <p class="vrb-dialog__message" id="summary-text"></p>
+    <div class="vrb-dialog__sections" id="summary-body"></div>
+    <hr class="vrb-dialog__divider">
+    <footer class="vrb-dialog__actions" id="summary-foot"></footer>
   </form>
 </dialog>`);
   const dialog = $("summary");
   const form = dialog.querySelector("form");
 
   const dayTime = (iso) => `${new Date(iso).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })} ${iso.slice(11, 16)}`;
-  const section = (head, body) => `<details class="summary__section" open>
-    <summary>${head}<img class="summary__chevron" src="${ICONS}/expand-less-dark.svg" alt=""></summary>${body}</details>`;
+  const section = (head, body) => `<details class="vrb-dialog__section" open><summary>${head}</summary>${body}</details>`;
 
   function details(s) {
     // Order of the Figma frame: two columns, left then right in each row.
@@ -40,14 +39,14 @@
       ["Cuaca", s.weather === "Clear" ? "day" : "rain", s.weather], ["Catatan", "assignment", s.note || "-"],
     ];
     return section(`<span>Details</span><span class="vrb-badge vrb-badge--${s.status.toLowerCase()}">${s.status}</span>`,
-      `<dl class="summary__details">${items.map(([label, iconName, text]) =>
+      `<dl class="vrb-dialog__details">${items.map(([label, iconName, text]) =>
         `<div title="${label}"><dt>${icon(iconName, "")}<span class="visually-hidden">${label}</span></dt><dd>${escapeHtml(text)}</dd></div>`).join("")}</dl>`);
   }
 
   // The Not-good items of the setup, by act. The name of the act shows on its first row only.
   function setup(s) {
     const model = MODULE_MODELS[s.setup.moduleId];
-    if (!model) return section("<span>Pengaturan sesi</span>", '<p class="summary__none">Pengaturan untuk materi ini belum tersedia.</p>');
+    if (!model) return section("<span>Pengaturan sesi</span>", '<p class="vrb-dialog__empty">Pengaturan untuk materi ini belum tersedia.</p>');
     const rows = s.setup.acts.flatMap(({ actId, findings }) => {
       const act = model.acts.find((a) => a.actId === actId);
       return findings.map(({ id }, n) => {
@@ -55,8 +54,8 @@
         return `<li><span>${n ? "" : act.name}</span>${icon("not-good", "")}<strong>${act.items[index][2]}</strong></li>`;
       });
     });
-    return section(`<span>Pengaturan sesi</span><span class="summary__count">${rows.length} kondisi \`Not-good\`</span>`,
-      `<ul class="summary__faults">${rows.join("")}</ul>`);
+    return section(`<span>Pengaturan sesi</span><span class="vrb-dialog__meta">${rows.length} kondisi \`Not-good\`</span>`,
+      `<ul class="vrb-dialog__list">${rows.join("")}</ul>`);
   }
 
   const button = (type, value, iconName, label) => `<button class="vrb-btn vrb-btn--${type}" value="${value}">${icon(iconName)}${label}</button>`;
@@ -70,8 +69,8 @@
     $("summary-body").innerHTML = details(session) + setup(session);
     // Focus starts on "Tutup": for a delete, it is the safe choice.
     $("summary-foot").innerHTML = mode === "delete"
-      ? `<div class="summary__row">${button("secondary", "close", "close-dark", "Tutup")}${button("danger-solid", "ok", "delete", "Hapus sesi")}</div>`
-      : `${button("primary", "more", "add", "Tambah sesi lain")}<div class="summary__row">${button("secondary", "close", "close-dark", "Tutup")}${button("secondary", "run", "play", "Jalankan sesi sekarang")}</div>`;
+      ? `<div class="vrb-dialog__row">${button("secondary", "close", "close-dark", "Tutup")}${button("danger-solid", "ok", "delete", "Hapus sesi")}</div>`
+      : `${button("primary", "more", "add", "Tambah sesi lain")}<div class="vrb-dialog__row">${button("secondary", "close", "close-dark", "Tutup")}${button("secondary", "run", "play", "Jalankan sesi sekarang")}</div>`;
     dialog.returnValue = "";
     dialog.showModal();
     $("summary-foot").querySelector("[value=close]").focus();
