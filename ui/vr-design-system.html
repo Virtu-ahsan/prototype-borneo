@@ -111,7 +111,7 @@
 
     <section id="button">
       <h2>Button</h2>
-      <p class="lead">Source node 5502:3734. Classes: <code>.vrb-btn</code>, <code>--primary|secondary|tertiary</code>, <code>--icon-right</code>, <code>--icon-only</code>.</p>
+      <p class="lead">Source node 5502:3734. Classes: <code>.vrb-btn</code>, <code>--primary|secondary|tertiary|danger-solid</code>, <code>--icon-right</code>, <code>--icon-only</code>. Danger solid: the "Hapus sesi" button of the delete dialog (flow board 8081:94434), a Primary button with a red fill in Figma.</p>
       <div class="panel" style="background:#E1DDE6"><div class="btn-grid" id="btn-grid"></div></div>
     </section>
 
@@ -157,7 +157,7 @@
 
     <section id="alert">
       <h2>Alert</h2>
-      <p class="lead">Source node 8029:20304. Classes: <code>.vrb-alert</code>, <code>--danger|warning|success|info</code>, <code>--large</code>. The state class sets the icon.</p>
+      <p class="lead">Source node 8029:20304. Classes: <code>.vrb-alert</code>, <code>--danger|warning|success|info</code>, <code>--large</code>. The state class sets the icon. <code>--snack</code>: the toast at the top right for the result of an action (Type=Snack, success and danger only).</p>
       <div class="panel"><div class="alerts" id="alerts"></div></div>
     </section>
 
@@ -288,7 +288,7 @@
 
   const icon = '<svg class="vrb-btn__icon" aria-hidden="true"><use href="#i-box"/></svg>';
   const grid = document.getElementById("btn-grid");
-  for (const type of ["primary", "secondary", "tertiary"]) {
+  for (const type of ["primary", "secondary", "tertiary", "danger-solid"]) {
     for (const d of [false, true]) {
       const a = d ? "disabled" : "";
       grid.insertAdjacentHTML("beforeend", `

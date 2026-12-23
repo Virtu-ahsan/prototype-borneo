@@ -1,5 +1,6 @@
 /* VR Borneo button. Source: Figma "[2026] VR Borneo", node 5502:3734.
-   Variants: primary, secondary, tertiary, danger (from the table action buttons, node 8020:9298). States: default, hover, pressed, disabled.
+   Variants: primary, secondary, tertiary, danger (from the table action buttons, node 8020:9298),
+   danger-solid ("Hapus sesi" in the delete dialog, flow board 8081:94434). States: default, hover, pressed, disabled.
    Layouts: label only, icon left, icon right, icon only. */
 @import url("vr-tokens.css");
 
@@ -71,6 +72,11 @@
 .vrb-btn--danger:hover { --_bg: var(--vrb-danger-action); --_fg: var(--vrb-neutral-0); }
 .vrb-btn--danger:active { --_bg: var(--vrb-danger); --_fg: var(--vrb-neutral-0); --_border: var(--vrb-danger); }
 
+/* Danger solid. Figma uses a Primary button with a red fill. The Button component has no danger variant yet. */
+.vrb-btn--danger-solid { --_bg: var(--vrb-danger-action); --_fg: var(--vrb-neutral-0); }
+.vrb-btn--danger-solid:hover { --_bg: var(--vrb-danger); }
+.vrb-btn--danger-solid:active { --_bg: #B32424; }
+
 /* Tertiary */
 .vrb-btn--tertiary { --_fg: var(--vrb-primary-30); }
 .vrb-btn--tertiary:hover { --_fg: var(--vrb-primary-40); }
@@ -78,7 +84,7 @@
 .vrb-btn--tertiary:active { --_bg: var(--vrb-primary-5); --_fg: var(--vrb-primary-50); }
 
 /* An <img> icon has a fixed color. Make it white on a filled button. */
-.vrb-btn--primary img,
+.vrb-btn:is(.vrb-btn--primary, .vrb-btn--danger-solid) img,
 .vrb-btn:is(.vrb-btn--secondary, .vrb-btn--danger):is(:hover, :active) img { filter: brightness(0) invert(1); }
 
 /* Disabled */
