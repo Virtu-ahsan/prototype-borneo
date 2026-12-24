@@ -54,10 +54,13 @@ function render() {
   $("result").innerHTML = duration
     + resultRow("score", "Score:", fraction(points, total))
     + resultRow("flag", "Faults found:", faults ? fraction(found, faults) : "<dd>-</dd>");
+  // Screen readers get the label in each answer, so the heading is only visual.
+  const columns = acts.some(({ items }) => items.some((item) => item.answer))
+    ? '<div class="act__columns" aria-hidden="true"><span></span><span></span><span class="act__spacer">Condition:</span><span></span><span></span><span>Jawaban GL</span></div>' : "";
   $("acts").innerHTML = acts.map(({ name, items }, a) => `
     <details class="act act--result" open>
       <summary><span class="act__name">${name}</span><span class="act__points">${fraction(items.filter((item) => item.point).length, items.length).replace(/<\/?dd>/g, "")}</span>${icon("expand-less", "")}</summary>
-      <ol>${items.map((item, i) => renderItem(item, i, model.acts[a])).join("")}</ol>
+      ${columns}<ol>${items.map((item, i) => renderItem(item, i, model.acts[a])).join("")}</ol>
     </details>`).join("");
 }
 
