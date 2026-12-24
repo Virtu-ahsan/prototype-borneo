@@ -25,35 +25,38 @@ const daysBefore = (day, count) => {
   return isoDay(date);
 };
 
-// P5M samples by position: faults in the setup, items that the GL rated wrong, and duration.
-// The first one has the setup of the Figma frame 8020:9335.
-const SAMPLE_P5M = {
+// Samples by position: faults in the setup, items that the GL rated wrong, and duration.
+// Item IDs without the module prefix (P5M or HSC). The first one has the setup of the Figma frame 8020:9335.
+const SAMPLE_SETUPS = {
   1: { faults: "OA-03 OA-05 OA-07 KL-03 KL-05 KL-07 FW-03 FW-05 FW-07 OF-03" },
+  2: { faults: "KA-02 KA-05 KP-02 KM-02 KM-04 KC-02 KC-05 KK-02" },
   3: { faults: "OA-02 OA-05 KL-03 KL-06 FW-04", wrong: "KL-06 OA-04", duration: "00:16:24" },
   6: { faults: "OA-03 KL-03" },
   7: { faults: "OA-03 KL-01 FW-02 OF-05", wrong: "FW-02 OF-05 OA-01 KL-04", duration: "00:14:05" },
   9: { faults: "OA-01 OA-07 KL-02 KL-05 FW-06 OF-02", wrong: "KL-05", duration: "00:18:40" },
   10: { faults: "OA-02 OA-04 OA-06 KL-03 KL-05 KL-07 FW-01 FW-07", wrong: "OA-02 OA-04 OA-06 KL-05 KL-07 FW-01 FW-07 OA-01 KL-02 FW-03", duration: "00:11:52" },
+  13: { faults: "KA-01 KA-05 KP-01 KM-03 KC-03 KC-05 KK-01 KK-04", wrong: "KA-05 KC-03 KK-04 KP-02 KM-01 KC-01", duration: "00:21:30" },
 };
-function sampleP5M({ faults, wrong, duration }) {
-  const ids = (text) => new Set(text.split(" ").map((id) => `P5M-${id}`));
+function sampleSetup(model, { faults, wrong, duration }) {
+  const prefix = model.acts[0].actId.split("-")[0];
+  const ids = (text) => new Set(text.split(" ").map((id) => `${prefix}-${id}`));
   const faultIds = ids(faults);
-  const setup = buildSetup(P5M, faultIds);
+  const setup = buildSetup(model, faultIds);
   if (!wrong) return { setup };
   const wrongIds = ids(wrong);
   const answers = {};
-  P5M.acts.forEach((act) => act.items.forEach((_, i) => {
+  model.acts.forEach((act) => act.items.forEach((_, i) => {
     const id = itemId(act, i);
-    // The GL does not rate operator 6 when that operator is Good.
+    // The GL does not rate item 6 when that item is Good.
     if (i === 5 && !faultIds.has(id) && !wrongIds.has(id)) return;
     answers[id] = faultIds.has(id) !== wrongIds.has(id) ? "NotGood" : "Good";
   }));
-  const { points, total } = scoreSession(P5M, { setup, answers });
+  const { points, total } = scoreSession(model, { setup, answers });
   return { setup, answers, duration, score: Math.round((points / total) * 100) };
 }
 
 // Illustrative results, not real ones: days ago, time, employee (null = guest), module, instructor, status, score, note.
-// The score of a P5M session comes from its answers.
+// The score of a session with a setup model (P5M, Change Shift) comes from its answers.
 const sampleSessions = (today) => [
   [0, "07:30", 0, "P5M", 0, "Pending", null, "Refresher cuti Q4"],
   [0, "07:00", 1, "HotSeatChangeShift", 0, "Pending", null, "Refresher cuti Q4"],
@@ -67,6 +70,7 @@ const sampleSessions = (today) => [
   [18, "08:30", 3, "P5M", 1, "Gagal", null, "Ulang setelah konsultasi"],
   [25, "14:00", 0, "DrillingBlasting", 1, "Expired", null, ""],
   [40, "09:00", null, "RCI", 0, "Abandoned", null, "Kunjungan tamu"],
+  [50, "07:15", 1, "HotSeatChangeShift", 1, "Gagal", null, "Ulang setelah konsultasi"],
 ].map(([ago, time, person, moduleId, instructor, status, score, note], i) => ({
   id: `sample-${i + 1}`,
   date: `${daysBefore(today, ago)}T${time}`,
@@ -81,12 +85,12 @@ const sampleSessions = (today) => [
   status,
   score,
   setup: { moduleId, acts: [] },
-  ...(moduleId === "P5M" ? sampleP5M(SAMPLE_P5M[i + 1]) : {}),
+  ...(SAMPLE_SETUPS[i + 1] ? sampleSetup(MODELS[moduleId], SAMPLE_SETUPS[i + 1]) : {}),
 }));
 
 // shortcut: localStorage of this browser, replace with the portal API when it exists
 const KEY = "vrb-sessions";
-const SAMPLE_VERSION = "2"; // increase it when the samples change
+const SAMPLE_VERSION = "3"; // increase it when the samples change
 const saveSessions = (sessions) => localStorage.setItem(KEY, JSON.stringify(sessions));
 function loadSessions() {
   const stored = JSON.parse(localStorage.getItem(KEY) ?? "[]");

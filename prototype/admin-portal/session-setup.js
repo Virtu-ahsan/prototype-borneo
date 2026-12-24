@@ -29,7 +29,61 @@ const P5M = {
   ],
 };
 
+// Change Shift setup model. Source: sheet "VR-Operation-2026-Ideation", tab "[Change Shift]", scoring table (Condition, Visual).
+// Act and item IDs: HotSeatChangeShift_Issues.asset in the Unity repo. Issue IDs marked "proposed" are not in that catalog.
+// Typing errors of the sheet are corrected (posisis, palarel, mautan, hanphone, klaksin).
+const P2H_DONE = "Setelah job pending segera melakukan P2H dan naik ke DT";
+const PARK_OK = ["HSC-KM-CARAPARKIR", "Terdapat DT yang parkir perlahan dan tertib", "Terdapat DT yang parkir tergesa-gesa & ugal-ugalan"];
+const HORN = ["HSC-KK-KLAKSON", "Keluar area changeshift dengan tertib", "Keluar area changeshift dengan memainkan klakson"];
+const CHANGE_SHIFT = {
+  moduleId: "HotSeatChangeShift",
+  acts: [
+    { actId: "HSC-KA", name: "Kondisi area changeshift", label: "Titik", items: [
+      ["HSC-KA-BATAS", "Terdapat batas parkir", "Tidak terdapat batas parkir"],
+      ["HSC-KA-BUNDWALL", "Terdapat bundwall", "Tidak terdapat bundwall"],
+      ["HSC-KA-SEMPIT", "Area change shift lapang", "Area change shift sempit"],
+      ["HSC-KA-RAMBU", "Terdapat rambu posisi parkir & arah", "Tidak terdapat rambu posisi parkir & arah"],
+      ["HSC-KA-GENANGAN", "Tidak terdapat genangan air", "Terdapat genangan air"],
+      ["HSC-KA-RAMBUKM", "Terdapat rambu keluar masuk", "Tidak terdapat rambu keluar masuk"],
+    ] },
+    { actId: "HSC-KP", name: "Kondisi area parkir", label: "Titik", items: [
+      ["HSC-KP-ARAH", "Parkir paralel", "Parkir seri"],
+      ["HSC-KP-TERTIB", "Tidak terdapat LV", "Terdapat LV"],
+      ["HSC-KP-GL", "Terdapat GL yang cek area dengan radio", "Terdapat GL yang cek area tanpa radio"],
+    ] },
+    { actId: "HSC-KM", name: "Kebiasaan masuk ke area", label: "Unit", items: [
+      // Proposed issue ID
+      ["HSC-KM-POSISI", "Terdapat DT yang datang awal langsung parkir di depan dekat gerbang keluar", "Terdapat DT yang datang awal langsung parkir tidak di depan dekat gerbang keluar"],
+      PARK_OK,
+      PARK_OK,
+      ["HSC-KM-JALUR", "DT yang parkir sesuai dengan jalurnya (muatan & kosongan)", "Terdapat DT yang bermuatan parkir di jalur kosongan"],
+      PARK_OK,
+    ] },
+    { actId: "HSC-KC", name: "Kebiasaan changeshift", label: "Unit", items: [
+      // Proposed issue IDs: P2HSAMPING, ROKOK, HP, SARAPAN
+      ["HSC-KC-P2HSAMPING", "Khusus DT bermuatan. Operator melakukan P2H dari depan DT", "Khusus DT bermuatan. Operator melakukan P2H dari samping DT"],
+      ["HSC-KC-ROKOK", "Setelah P2H operator naik tidak dengan merokok", "Setelah P2H operator naik sambil merokok"],
+      ["HSC-KC-HP", P2H_DONE, "Setelah job pending tidak segera melakukan P2H malah memainkan handphone"],
+      ["HSC-KC-SARAPAN", P2H_DONE, "Setelah job pending tidak segera melakukan P2H dan naik ke DT untuk sarapan"],
+      ["HSC-KC-P2H", P2H_DONE, "Setelah job pending tidak segera melakukan P2H langsung naik ke DT"],
+    ] },
+    { actId: "HSC-KK", name: "Kebiasaan keluar dari area", label: "Unit", items: [
+      HORN,
+      // Proposed issue ID. The catalog has HSC-KM-ANTRI in the act "Kebiasaan masuk ke area".
+      ["HSC-KK-ANTRI", "Keluar area changeshift sesuai dengan antrian", "Keluar area changeshift tidak sesuai dengan antrian (mendahului Unit 1)"],
+      HORN,
+      HORN,
+      HORN,
+    ] },
+  ],
+};
+
+// The modules that have a setup model. Key: module ID of ModuleCatalog.asset.
+const MODELS = { P5M, HotSeatChangeShift: CHANGE_SHIFT };
+
 const itemId = (act, index) => `${act.actId}-${String(index + 1).padStart(2, "0")}`;
+// Name of an item on screen: "Operator 3" (P5M), "Titik 2" or "Unit 4" (Change Shift).
+const itemLabel = (act, index) => `${act.label ?? "Operator"} ${index + 1}`;
 
 // faults: Set of item IDs that the instructor set to Not-good. VR reads every item that is not listed as Good.
 function buildSetup(module, faults) {
@@ -103,4 +157,4 @@ function randomFaults(module, count, random = Math.random) {
   return faults;
 }
 
-if (typeof module !== "undefined") module.exports = { P5M, itemId, buildSetup, scoreSession, maxFaults, minRandomFaults, randomFaults };
+if (typeof module !== "undefined") module.exports = { P5M, CHANGE_SHIFT, MODELS, itemId, itemLabel, buildSetup, scoreSession, maxFaults, minRandomFaults, randomFaults };

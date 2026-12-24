@@ -1,7 +1,7 @@
 // Run: node --test
 const test = require("node:test");
 const assert = require("node:assert");
-const { P5M, itemId, buildSetup, scoreSession, maxFaults, minRandomFaults, randomFaults } = require("./session-setup.js");
+const { P5M, CHANGE_SHIFT, MODELS, itemId, itemLabel, buildSetup, scoreSession, maxFaults, minRandomFaults, randomFaults } = require("./session-setup.js");
 
 test("P5M has 28 items and at most 22 faults", () => {
   assert.equal(P5M.acts.flatMap((a) => a.items).length, 28);
@@ -61,4 +61,32 @@ test("item IDs are unique and follow the Unity format", () => {
   const ids = P5M.acts.flatMap((a) => a.items.map((_, i) => itemId(a, i)));
   assert.equal(new Set(ids).size, 28);
   assert.ok(ids.every((id) => /^P5M-(OA|KL|FW|OF)-0[1-7]$/.test(id)));
+});
+
+test("Change Shift follows the sheet: 5 acts, 24 items, IDs in the Unity format", () => {
+  assert.equal(MODELS.HotSeatChangeShift, CHANGE_SHIFT);
+  assert.deepEqual(CHANGE_SHIFT.acts.map((a) => a.items.length), [6, 3, 5, 5, 5]);
+  const ids = CHANGE_SHIFT.acts.flatMap((a) => a.items.map((_, i) => itemId(a, i)));
+  assert.equal(new Set(ids).size, 24);
+  assert.ok(ids.every((id) => /^HSC-(KA|KP|KM|KC|KK)-0[1-6]$/.test(id)));
+  // Each issue belongs to its own act.
+  assert.ok(CHANGE_SHIFT.acts.every((a) => a.items.every(([issueId]) => issueId.startsWith(`${a.actId}-`))));
+  assert.deepEqual([itemLabel(CHANGE_SHIFT.acts[0], 1), itemLabel(CHANGE_SHIFT.acts[4], 0), itemLabel(P5M.acts[0], 2)], ["Titik 2", "Unit 1", "Operator 3"]);
+});
+
+test("Change Shift uses the same score rule, and the random setup gives 5 to 24 Not-good", () => {
+  const setup = buildSetup(CHANGE_SHIFT, new Set(["HSC-KA-02", "HSC-KK-02"]));
+  assert.deepEqual(setup.acts, [
+    { actId: "HSC-KA", findings: [{ id: "HSC-KA-02", issueId: "HSC-KA-BUNDWALL" }] },
+    { actId: "HSC-KK", findings: [{ id: "HSC-KK-02", issueId: "HSC-KK-ANTRI" }] },
+  ]);
+  // Found the bundwall, missed the queue, wrongly rated Titik 1 as Not-good. The rest is Ignored.
+  const result = scoreSession(CHANGE_SHIFT, { setup, answers: { "HSC-KA-02": "NotGood", "HSC-KA-01": "NotGood" } });
+  assert.deepEqual([result.points, result.total, result.found, result.faults], [22, 24, 1, 2]);
+  assert.deepEqual([minRandomFaults(CHANGE_SHIFT), maxFaults(CHANGE_SHIFT)], [5, 24]);
+  for (const count of [5, 13, 24]) {
+    const faults = randomFaults(CHANGE_SHIFT, count);
+    assert.equal(faults.size, count);
+    assert.ok(CHANGE_SHIFT.acts.every((a) => [...faults].some((id) => id.startsWith(`${a.actId}-`))));
+  }
 });

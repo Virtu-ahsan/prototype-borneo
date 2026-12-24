@@ -1,6 +1,6 @@
 // Session form dialog: "Tambah sesi" (create) and "Edit sesi" (update).
 // Create: Figma flow 8051:32890. Edit and the results: Figma flow board 8081:94434.
-// Tab 1: date, material, employee, instructor, shift and weather. Tab 2: the Not-good operators of each act.
+// Tab 1: date, material, employee, instructor, shift and weather. Tab 2: the Not-good items of each act (models in session-setup.js).
 // Use: openSessionForm() to create, openSessionForm(session) to edit a Pending session.
 // openSessionForm(session, { summary: false }) shows only a toast after the save (edit from the detail page).
 // "Tutup" closes without a question (user decision 2026-12-23: the Figma flow has no "Buang perubahan?" step).
@@ -54,9 +54,6 @@
   const dialog = $("create");
   const form = $("create-form");
   const fields = form.elements;
-  const MODULE_MODELS = { P5M };
-  const MAX_FAULTS = maxFaults(P5M);
-  const MIN_FAULTS = minRandomFaults(P5M);
   let editing = null; // the session in edit mode, null in create mode
   let showSummary = true; // the summary dialog after a save
   let faults = new Set();
@@ -69,8 +66,6 @@
   fields.instructor.innerHTML = options("Pilih instruktur...", pairs(INSTRUCTORS));
   fields.shift.innerHTML = options("Pilih shift...", pairs(SHIFTS));
   fields.weather.innerHTML = options("Pilih cuaca...", pairs(WEATHERS));
-  $("random-max").textContent = `/ ${MAX_FAULTS}`;
-  Object.assign(fields.count, { max: MAX_FAULTS, min: MIN_FAULTS, placeholder: `${MIN_FAULTS}-${MAX_FAULTS}` });
 
   // Create: all materials, only the ready ones can be chosen. Edit: the material is locked, because a change removes the setup.
   function renderModules() {
@@ -78,7 +73,7 @@
     fields.module.title = editing ? "Materi tidak dapat diubah. Hapus sesi dan buat sesi baru untuk materi lain." : "";
     fields.module.innerHTML = editing
       ? options("", [[editing.setup.moduleId, MODULES[editing.setup.moduleId]]]).replace('<option value=""></option>', "")
-      : `<option value="">Pilih materi...</option>` + Object.entries(MODULES).map(([id, name]) => MODULE_MODELS[id]
+      : `<option value="">Pilih materi...</option>` + Object.entries(MODULES).map(([id, name]) => MODELS[id]
         ? `<option value="${id}">${escapeHtml(name)}</option>` : `<option disabled>${escapeHtml(name)} (belum tersedia)</option>`).join("");
   }
 
@@ -88,7 +83,9 @@
     field.value = value ?? "";
   }
 
-  const model = () => MODULE_MODELS[fields.module.value];
+  const model = () => MODELS[fields.module.value];
+  // The random range of the chosen material: at least 1 in each act, at most maxFaults.
+  const range = () => [minRandomFaults(model()), maxFaults(model())];
   const state = () => JSON.stringify([...["date", "module", "employee", "instructor", "shift", "weather"].map((name) => fields[name].value), [...faults].sort()]);
   const dirty = () => state() !== snapshot;
   const detailDone = () => ["date", "module", "employee", "instructor", "shift", "weather"].every((name) => fields[name].value);
@@ -117,14 +114,14 @@
 
   function renderOperators() {
     const act = openAct === null ? null : model().acts[openAct];
-    // An act with only 1 Not-good (Observasi final) uses radio buttons. A second click on the selected one clears it.
+    // An act with only 1 Not-good (P5M Observasi final) uses radio buttons. A second click on the selected one clears it.
     const type = act?.maxFaults === 1 ? "radio" : "checkbox";
     $("ops").innerHTML = act ? act.items.map(([, good, bad], n) => {
       const id = itemId(act, n);
       const hint = type === "radio" ? " (hanya 1 Not-good, klik lagi untuk menghapus)" : "";
       return `<label class="vrb-selection vrb-selection--danger op" title="Good: ${good} / Not-good: ${bad}${hint}">
         <input type="${type}" name="op-${act.actId}" data-id="${id}"${faults.has(id) ? " checked" : ""}>
-        <span class="vrb-selection__label">Operator ${n + 1}</span>
+        <span class="vrb-selection__label">${itemLabel(act, n)}</span>
         <span class="vrb-selection__text"><span class="op__good">Good: <b>${good}</b></span><span class="op__bad">Not-good: <b>${bad}</b></span></span></label>`;
     }).join("")
       : `<div class="ops__empty">${icon("list", "")}<p>Poin checksheet belum dipilih</p></div>`;
@@ -147,7 +144,10 @@
     $("random").hidden = !open;
     $("random-toggle").setAttribute("aria-expanded", open);
     if (open) {
-      fields.count.value = faults.size >= MIN_FAULTS ? faults.size : "";
+      const [min, max] = range();
+      $("random-max").textContent = `/ ${max}`;
+      Object.assign(fields.count, { min, max, placeholder: `${min}-${max}` });
+      fields.count.value = faults.size >= min ? faults.size : "";
       fields.count.focus();
     }
   }
@@ -255,7 +255,7 @@
   $("ops").addEventListener("change", ({ target }) => {
     const act = model().acts[openAct];
     if (target.checked) {
-      // Observasi final: only one Not-good operator
+      // P5M Observasi final: only one Not-good operator
       if (act.maxFaults === 1) act.items.forEach((_, n) => faults.delete(itemId(act, n)));
       faults.add(target.dataset.id);
     } else {
@@ -268,7 +268,8 @@
   $("random-toggle").addEventListener("click", () => showRandom(true));
   $("random-apply").addEventListener("click", () => {
     const count = fields.count.valueAsNumber;
-    fields.count.setCustomValidity(Number.isInteger(count) && count >= MIN_FAULTS && count <= MAX_FAULTS ? "" : `Isi angka ${MIN_FAULTS} sampai ${MAX_FAULTS}, minimal 1 per aktivitas.`);
+    const [min, max] = range();
+    fields.count.setCustomValidity(Number.isInteger(count) && count >= min && count <= max ? "" : `Isi angka ${min} sampai ${max}, minimal 1 per aktivitas.`);
     if (!fields.count.reportValidity()) return;
     faults = randomFaults(model(), count);
     openAct ??= 0;

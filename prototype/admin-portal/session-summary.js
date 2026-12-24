@@ -7,7 +7,6 @@
     created: { title: "Tambah sesi", art: "success-large", text: "Penambahan sesi berhasil dilakukan,<br>dan siap untuk dijalankan." },
     updated: { title: "Edit sesi", art: "success-large", text: "Perubahan sesi berhasil dilakukan,<br>dan siap untuk dijalankan." },
   };
-  const MODULE_MODELS = { P5M };
 
   document.body.insertAdjacentHTML("beforeend", `
 <dialog class="vrb-dialog" id="summary" aria-labelledby="summary-title" aria-describedby="summary-text">
@@ -45,13 +44,14 @@
 
   // The Not-good items of the setup, by act. The name of the act shows on its first row only.
   function setup(s) {
-    const model = MODULE_MODELS[s.setup.moduleId];
+    const model = MODELS[s.setup.moduleId];
     if (!model) return section("<span>Pengaturan sesi</span>", '<p class="vrb-dialog__empty">Pengaturan untuk materi ini belum tersedia.</p>');
     const rows = s.setup.acts.flatMap(({ actId, findings }) => {
       const act = model.acts.find((a) => a.actId === actId);
       return findings.map(({ id }, n) => {
         const index = act.items.findIndex((_, i) => itemId(act, i) === id);
-        return `<li><span>${n ? "" : act.name}</span>${icon("not-good", "")}<strong>${act.items[index][2]}</strong></li>`;
+        // The item name tells apart items with the same text (for example 4 units with "memainkan klakson"). Not in the Figma frame.
+        return `<li><span>${n ? "" : act.name}</span>${icon("not-good", "")}<strong>${itemLabel(act, index)}: ${act.items[index][2]}</strong></li>`;
       });
     });
     return section(`<span>Pengaturan sesi</span><span class="vrb-dialog__meta">${rows.length} kondisi \`Not-good\`</span>`,

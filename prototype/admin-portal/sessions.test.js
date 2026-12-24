@@ -11,8 +11,15 @@ const list = sampleSessions(TODAY);
 const ids = (sessions) => sessions.map((s) => s.id.replace("sample-", "")).join();
 
 test("sample scores agree with their status and the 80% passing grade", () => {
-  assert.deepEqual(list.map((s) => s.score), [null, null, 93, 71, 89, null, 86, null, 96, 64, null, null]);
+  assert.deepEqual(list.map((s) => s.score), [null, null, 93, 71, 89, null, 86, null, 96, 64, null, null, 75]);
   assert.ok(list.every((s) => s.score === null || s.status === (s.score >= 80 ? "Lulus" : "Gagal")));
+});
+
+test("Change Shift samples have a setup, and the finished one has a score from its answers", () => {
+  const [pending, finished] = list.filter((s) => s.setup.moduleId === "HotSeatChangeShift");
+  assert.equal(pending.setup.acts.flatMap((a) => a.findings).length, 8);
+  assert.equal(pending.answers, undefined);
+  assert.deepEqual([finished.status, finished.score, finished.duration], ["Gagal", 75, "00:21:30"]);
 });
 
 test("isoDay uses local time", () => assert.equal(isoDay(new Date(2026, 0, 5, 0, 30)), "2026-01-05"));
