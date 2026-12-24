@@ -37,9 +37,9 @@
 .vrb-alert[hidden] { display: none; }
 .vrb-alert--large { --_space: 12px; --_icon-size: 24px; }
 
-.vrb-alert--danger { --_border: var(--vrb-danger); --_bg: #FE818526; --_icon: url("assets/icons/alert-danger.svg"); }
+.vrb-alert--danger { --_border: var(--vrb-danger); --_bg: var(--vrb-danger-tint); --_icon: url("assets/icons/alert-danger.svg"); }
 .vrb-alert--warning { --_border: var(--vrb-warning); --_bg: #FEDB5D33; --_icon: url("assets/icons/alert-warning.svg"); }
-.vrb-alert--success { --_border: var(--vrb-success); --_bg: #32D74B26; --_icon: url("assets/icons/alert-success.svg"); }
+.vrb-alert--success { --_border: var(--vrb-success); --_bg: var(--vrb-success-tint); --_icon: url("assets/icons/alert-success.svg"); }
 .vrb-alert--info { --_border: var(--vrb-info); --_bg: #0000FF1A; --_icon: url("assets/icons/alert-info.svg"); }
 
 /* Snack: a toast. The icon sits in a white circle. Success has a light fill, danger a strong red fill (Figma 8029:20304). */

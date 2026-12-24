@@ -11,10 +11,14 @@ const resultRow = (iconName, label, value) => `<div><dt>${icon(iconName, "")}${l
 function renderItem(item, index, act) {
   // Before the session, there is no answer. Ignored: the GL did not rate the operator.
   const answer = item.answer ? `GL: ${item.answer === "NotGood" ? "Not-good" : item.answer}` : "-";
-  return `<li><span>${index + 1}.</span><span>${itemLabel(act, index)}</span><span>Condition:</span>
+  // No colour before the session: there is nothing to compare yet.
+  const result = item.answer ? (item.point ? "is-match" : "is-wrong") : "";
+  const box = item.answer ? (item.point ? "checkbox-checked" : "checkbox-wrong") : "checkbox";
+  const boxText = item.answer ? (item.point ? "Sesuai: 1 poin" : "Tidak sesuai: 0 poin") : "Belum ada jawaban";
+  return `<li class="${result}"><span>${index + 1}.</span><span>${itemLabel(act, index)}</span><span>Condition:</span>
     <strong class="${item.fault ? "is-notgood" : "is-good"}">${item.fault ? "Not-good" : "Good"}</strong>
-    <span>${item.text}</span><strong>${answer}</strong>
-    <img src="${ICONS}/${item.point ? "checkbox-checked" : "checkbox"}.svg" alt="${item.point ? "Dapat 1 poin" : "Tidak ada poin"}"></li>`;
+    <span>${item.text}</span><strong class="act__gl">${answer}</strong>
+    <img src="${ICONS}/${box}.svg" alt="${boxText}"></li>`;
 }
 
 function render() {

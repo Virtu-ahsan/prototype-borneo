@@ -315,7 +315,8 @@
     ["Primary/40", "#15803D"], ["Primary/50", "#174F46"], ["Primary/60", "#0E2F2A"],
     ["Neutral/0", "#FFFFFF"], ["Neutral/5", "#F5F6F6"], ["Neutral/20", "#CDD0D4"], ["Neutral/30", "#AAAEB6"],
     ["Neutral/40", "#808790"], ["Neutral/60", "#565A64"], ["Neutral/100", "#1E1F22"],
-    ["System/Danger", "#E23636"], ["System/Warning", "#EE9222"], ["System/Success", "#007C13"], ["System/Info", "#0000FF"]
+    ["System/Danger", "#E23636"], ["System/Warning", "#EE9222"], ["System/Success", "#007C13"], ["System/Info", "#0000FF"],
+    ["Success tint", "#32D74B26"], ["Danger tint", "#FE818526"], ["Danger text", "#B42318"]
   ];
   document.getElementById("swatches").innerHTML = swatches.map(([n, h]) =>
     `<div class="swatch"><i style="background:${h}"></i><b>${n}</b><span>${h}</span></div>`).join("");

@@ -99,6 +99,12 @@ dialog::backdrop { background: #1E1F2280; }
 .is-notgood { color: var(--vrb-danger); }
 .act--result li { grid-template-columns: 24px minmax(90px, 1fr) auto 82px minmax(0, 1fr) minmax(0, 1fr) 24px; gap: 8px; }
 .act--result li img { display: block; }
+/* Result of each item: green when the GL answer matches the instructor setup, red when it does not (user decision 2026-12-24). */
+.act--result li.is-match, .act--result li.is-wrong { padding: 4px 8px; border-radius: 4px; }
+.act--result li.is-match { background: var(--vrb-success-tint); }
+.act--result li.is-wrong { background: var(--vrb-danger-tint); }
+.is-match .act__gl { color: var(--vrb-success); }
+.is-wrong .act__gl { color: var(--vrb-danger-text); }
 
 .note {
   display: block;

@@ -30,6 +30,10 @@
   --vrb-info: #0000FF;
   --vrb-pending: #F9BF63;
   --vrb-danger-action: #FE3E41;
+  /* Tints of the Alert fills (Figma 8029:20304), and a danger text color with 4.5:1 contrast on its tint */
+  --vrb-success-tint: #32D74B26;
+  --vrb-danger-tint: #FE818526;
+  --vrb-danger-text: #B42318;
   --vrb-elevation: 4px 4px 4px #00000033;
 
   --vrb-font-ui: "Inter", system-ui, sans-serif;
