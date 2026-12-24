@@ -26,6 +26,9 @@ function toast(type, text) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => box.hidePopover(), type === "danger" ? 8000 : 4000);
 }
+// The last query of the session list, so that the detail page goes back to the same filters, sort and page.
+const LIST_QUERY = "vrb-list-query";
+const listUrl = () => `session-list.html${sessionStorage.getItem(LIST_QUERY) ?? ""}`;
 // A toast for the next page, for example after a delete on the detail page
 const flash = (type, text) => sessionStorage.setItem("vrb-flash", JSON.stringify({ type, text }));
 document.addEventListener("DOMContentLoaded", () => {

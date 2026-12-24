@@ -66,6 +66,8 @@ function notFound() {
   $("crumb").textContent = "Tidak ditemukan";
   notify("danger", "Sesi tidak ditemukan. Sesi ini mungkin sudah dihapus. Buka sesi dari daftar sesi.");
 }
+// Back to the list with its last filters, sort and page
+document.querySelector(".vrb-breadcrumb a").href = listUrl();
 if (session) render();
 else notFound();
 
@@ -75,7 +77,7 @@ $("delete").addEventListener("click", async () => {
   if (!await confirmDelete(session)) return;
   if (deletePendingSession(session.id)) {
     flash("success", "Sesi berhasil dihapus");
-    location.href = "session-list.html";
+    location.href = listUrl();
   } else {
     toast("danger", "Sesi tidak dihapus: sesi ini sudah dihapus atau tidak lagi Pending.");
   }

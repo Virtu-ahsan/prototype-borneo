@@ -7,6 +7,7 @@ const filters = $("filters").elements;
 let sessions = loadSessions();
 let sort = { key: "date", direction: -1 };
 let page = 1;
+const SORT_KEYS = COLUMNS.map(([, key]) => key).filter(Boolean);
 
 filters.module.insertAdjacentHTML("beforeend", Object.entries(MODULES).map(([id, name]) => `<option value="${id}">${escapeHtml(name)}</option>`).join(""));
 filters.instructor.insertAdjacentHTML("beforeend", INSTRUCTORS.map((name) => `<option>${escapeHtml(name)}</option>`).join(""));
@@ -73,6 +74,34 @@ function render() {
     if (active) button.parentElement.setAttribute("aria-sort", sort.direction === 1 ? "ascending" : "descending");
     else button.parentElement.removeAttribute("aria-sort");
   });
+  saveState();
+}
+
+// The list state is in the URL: "back" from the session detail keeps the filters, the sort and the page (user request 2026-12-24).
+// Only values that are not the default go into the URL. The menu item "Sesi virtual" opens the list without a query.
+const DEFAULTS = { period: $("period").value, size: $("size").value };
+function saveState() {
+  const params = new URLSearchParams();
+  for (const [name, value] of new FormData($("filters"))) if (value) params.set(name, value);
+  for (const id of ["period", "size"]) if ($(id).value !== DEFAULTS[id]) params.set(id, $(id).value);
+  if (sort.key !== "date" || sort.direction !== -1) params.set("sort", `${sort.direction === 1 ? "" : "-"}${sort.key}`);
+  if (page > 1) params.set("page", page);
+  const query = params.size ? `?${params}` : "";
+  history.replaceState(null, "", location.pathname + query);
+  sessionStorage.setItem(LIST_QUERY, query);
+}
+// Anyone can change the URL: a select takes only one of its options, and the sort only a column key.
+function restoreState() {
+  const params = new URLSearchParams(location.search);
+  for (const [name, value] of params) {
+    const field = ["period", "size"].includes(name) ? $(name) : filters.namedItem(name);
+    if (!field || !("value" in field)) continue;
+    if (field.tagName === "SELECT" && ![...field.options].some((option) => option.value === value)) continue;
+    field.value = value;
+  }
+  const [, minus, key] = (params.get("sort") ?? "").match(/^(-?)(\w+)$/) ?? [];
+  if (SORT_KEYS.includes(key)) sort = { key, direction: minus ? -1 : 1 };
+  page = Math.max(1, Number.parseInt(params.get("page"), 10) || 1);
 }
 
 function showMore(open) {
@@ -155,4 +184,7 @@ window.addEventListener("storage", () => {
   render();
 });
 
+restoreState();
+// The status filter is in the "more" panel: open it when it has a value.
+showMore(filters.status.value !== "");
 render();
